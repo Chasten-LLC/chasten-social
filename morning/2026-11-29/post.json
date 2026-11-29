@@ -1,0 +1,25 @@
+{
+ "date": "2026-11-29",
+ "format": "dove",
+ "name": "The traveling dove",
+ "title": "A blessing, 2 Thessalonians 2:16-17",
+ "status": "failed",
+ "permalink": null,
+ "mediaId": null,
+ "note": "Dove covers the words good hope on slide 2 (loop top in blessing_points is fixed at y 760, 6-line verse ends near y 655); not published",
+ "refs": [
+  "2 Thessalonians 2:16-17"
+ ],
+ "verseCount": 1,
+ "reelRefs": [],
+ "items": [
+  "1.mp4",
+  "2.mp4",
+  "3.mp4"
+ ],
+ "caption": "",
+ "facebook": {
+  "status": "skipped",
+  "note": "media was not public"
+ }
+}
