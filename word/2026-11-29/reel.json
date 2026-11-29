@@ -1,0 +1,21 @@
+{
+ "date": "2026-11-29",
+ "id": "proverbs-16-3",
+ "ref": "Proverbs 16:3",
+ "word": "גָּלַל",
+ "roman": "galal",
+ "lang": "hebrew",
+ "sha256": "bf312ec4d54e0b766fa69acb8155d8889b011cec1ef677caab6bb7539d31ced8",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 3286655,
+  "kbps": 1875,
+  "lufs": -22.1,
+  "peak": -5.1,
+  "voice_peak_lufs": -13.6,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.98,
+ "fails": []
+}
