@@ -1,0 +1,21 @@
+{
+ "date": "2026-11-30",
+ "id": "john-8-32",
+ "ref": "John 8:32",
+ "word": "ἐλευθερόω",
+ "roman": "eleutheroō",
+ "lang": "greek",
+ "sha256": "d8758760d6c05d1c4e70b6798b10cb0722d6a3a7bb214384e5405febc11eaaae",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 5736788,
+  "kbps": 3273,
+  "lufs": -20.5,
+  "peak": -7.6,
+  "voice_peak_lufs": -14.8,
+  "bed_lufs": -30.9
+ },
+ "fit": 1,
+ "fails": []
+}
