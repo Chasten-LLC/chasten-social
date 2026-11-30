@@ -1,31 +1,7 @@
 {
- "postCount": 40,
- "lastPostDate": "2026-11-28",
+ "postCount": 41,
+ "lastPostDate": "2026-11-30",
  "history": [
-  {
-   "date": "2026-09-29",
-   "theme": "trust",
-   "lines": [
-    "rom-8-31",
-    "1pe-5-7",
-    "exo-14-14",
-    "isa-60-22",
-    "lam-3-23",
-    "psa-46-10",
-    "php-4-13",
-    "psa-119-105"
-   ],
-   "scenes": [
-    "billboard",
-    "cafe-chalkboard",
-    "dashboard-note",
-    "split-flap",
-    "mirror-marker",
-    "sand",
-    "letter-board",
-    "candle-label"
-   ]
-  },
   {
    "date": "2026-09-30",
    "theme": "peace",
@@ -943,10 +919,33 @@
     "cardboard-sign",
     "candle-label"
    ]
+  },
+  {
+   "date": "2026-11-30",
+   "theme": "guidance",
+   "lines": [
+    "psa-118-24",
+    "psa-119-105",
+    "psa-23-3",
+    "say-heard",
+    "psa-94-19",
+    "eph-6-10",
+    "say-chapter",
+    "heb-11-1"
+   ],
+   "scenes": [
+    "blackboard",
+    "cafe-chalkboard",
+    "fog-window",
+    "billboard",
+    "split-flap",
+    "mirror-marker",
+    "embroidery",
+    "letter-desk"
+   ]
   }
  ],
  "usedAudio": [
-  "Holy Forever by Chris Tomlin",
   "Praise by Elevation Worship",
   "I Will Trust in You by Lauren Daigle",
   "Peace Be Still by Hope Darst",
@@ -957,6 +956,7 @@
   "Firm Foundation (He Won't) by Cody Carnes",
   "Who You Say I Am by Hillsong Worship",
   "Holy Forever by Chris Tomlin",
-  "Reckless Love by Cory Asbury"
+  "Reckless Love by Cory Asbury",
+  "Trust in God by Elevation Worship"
  ]
 }
