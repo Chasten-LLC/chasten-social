@@ -1,0 +1,116 @@
+{
+ "id": "2026-12-01",
+ "date": "2026-12-01",
+ "kind": "world",
+ "theme": "timing",
+ "look": "bw",
+ "title": "I can do all things through Christ who gives me strength.",
+ "status": "posted",
+ "permalink": "https://www.instagram.com/p/Dgafe99lDo2/",
+ "mediaId": "17984807529137049",
+ "note": "9 slides posted; slides 5 and 6 redrawn once (faded chalk line, stray typewriter label)",
+ "audio": "Way Maker by Sinach",
+ "caption": "Which one did you need today? Tell us its number.\n\nToday is about timing. If you are waiting on something, you are not forgotten, and what He has promised is still on its way.\n\nPhilippians 4:13, 2 Corinthians 5:17, Isaiah 43:1, Philippians 4:19, John 3:16, Habakkuk 2:3, 1 John 4:19, Matthew 6:34 (BSB)\n\nSend this to someone who needs it today.\n\n🕯️ Chasten is a free Bible app. chasten.ai\n\n#bibleverse #faith #waitingongod #trustgod",
+ "slides": [
+  {
+   "n": 1,
+   "slide": 1,
+   "line": "php-4-13",
+   "kind": "verse",
+   "scene": "church-marquee",
+   "text": "I can do all things through Christ who gives me strength.",
+   "ref": "Philippians 4:13"
+  },
+  {
+   "n": 2,
+   "slide": 2,
+   "line": "2co-5-17",
+   "kind": "verse",
+   "scene": "diner-napkin",
+   "text": "If anyone is in Christ, he is a new creation.",
+   "ref": "2 Corinthians 5:17"
+  },
+  {
+   "n": 3,
+   "slide": 3,
+   "line": "say-still-his",
+   "kind": "said",
+   "scene": "fridge-note",
+   "text": "Still His. Still loved.",
+   "ref": "Isaiah 43:1"
+  },
+  {
+   "n": 4,
+   "slide": 4,
+   "line": "php-4-19",
+   "kind": "verse",
+   "scene": "bus-poster",
+   "text": "And my God will supply all your needs according to His glorious riches in Christ Jesus.",
+   "ref": "Philippians 4:19"
+  },
+  {
+   "n": 5,
+   "slide": 5,
+   "line": "jhn-3-16",
+   "kind": "verse",
+   "scene": "blackboard",
+   "text": "For God so loved the world that He gave His one and only Son",
+   "ref": "John 3:16"
+  },
+  {
+   "n": 6,
+   "slide": 6,
+   "line": "hab-2-3",
+   "kind": "verse",
+   "scene": "typewriter",
+   "text": "Though it lingers, wait for it, since it will surely come and will not delay.",
+   "ref": "Habakkuk 2:3"
+  },
+  {
+   "n": 7,
+   "slide": 7,
+   "line": "1jn-4-19",
+   "kind": "verse",
+   "scene": "letter-board",
+   "text": "We love because He first loved us.",
+   "ref": "1 John 4:19"
+  },
+  {
+   "n": 8,
+   "slide": 8,
+   "line": "say-tomorrow",
+   "kind": "said",
+   "scene": "dashboard-note",
+   "text": "You don't have to figure out tomorrow today.",
+   "ref": "Matthew 6:34"
+  },
+  {
+   "n": 9,
+   "slide": 9,
+   "line": "cta-send",
+   "kind": "cta",
+   "scene": "door-note",
+   "text": "Send this to someone who needs it",
+   "ref": "@chasten.app"
+  }
+ ],
+ "cardUrls": [
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-01/1.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-01/2.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-01/3.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-01/4.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-01/5.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-01/6.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-01/7.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-01/8.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-01/9.jpg"
+ ],
+ "drawn": 11,
+ "cost": 1.47,
+ "facebook": {
+  "status": "posted",
+  "permalink": "https://www.facebook.com/122133464535477219/posts/122139324171477219",
+  "id": "1260378077162903_122139324171477219",
+  "note": "9 photos posted to Chasten Bible App Page; permalink built from post id (FACEBOOK_GET_POST lacks pages_read_engagement)"
+ }
+}

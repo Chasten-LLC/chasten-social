@@ -1,31 +1,7 @@
 {
- "postCount": 41,
- "lastPostDate": "2026-11-30",
+ "postCount": 42,
+ "lastPostDate": "2026-12-01",
  "history": [
-  {
-   "date": "2026-09-30",
-   "theme": "peace",
-   "lines": [
-    "say-pray",
-    "say-working",
-    "isa-26-3",
-    "jhn-16-33",
-    "mat-6-34",
-    "psa-94-19",
-    "php-4-7",
-    "jhn-14-27"
-   ],
-   "scenes": [
-    "neon",
-    "cardboard-sign",
-    "bus-poster",
-    "typewriter",
-    "shop-window",
-    "church-marquee",
-    "blackboard",
-    "letter-desk"
-   ]
-  },
   {
    "date": "2026-10-01",
    "theme": "strength",
@@ -943,10 +919,33 @@
     "embroidery",
     "letter-desk"
    ]
+  },
+  {
+   "date": "2026-12-01",
+   "theme": "timing",
+   "lines": [
+    "php-4-13",
+    "2co-5-17",
+    "say-still-his",
+    "php-4-19",
+    "jhn-3-16",
+    "hab-2-3",
+    "1jn-4-19",
+    "say-tomorrow"
+   ],
+   "scenes": [
+    "church-marquee",
+    "diner-napkin",
+    "fridge-note",
+    "bus-poster",
+    "blackboard",
+    "typewriter",
+    "letter-board",
+    "dashboard-note"
+   ]
   }
  ],
  "usedAudio": [
-  "Praise by Elevation Worship",
   "I Will Trust in You by Lauren Daigle",
   "Peace Be Still by Hope Darst",
   "Battle Belongs by Phil Wickham",
@@ -957,6 +956,7 @@
   "Who You Say I Am by Hillsong Worship",
   "Holy Forever by Chris Tomlin",
   "Reckless Love by Cory Asbury",
-  "Trust in God by Elevation Worship"
+  "Trust in God by Elevation Worship",
+  "Way Maker by Sinach"
  ]
 }
