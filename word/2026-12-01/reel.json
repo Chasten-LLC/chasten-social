@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-01",
+ "id": "psalm-118-24",
+ "ref": "Psalm 118:24",
+ "word": "גִּיל",
+ "roman": "gil",
+ "lang": "hebrew",
+ "sha256": "bfa7de31ff12ae2178bfda53d2112ab8144a7f9c11d91be74a32354efe54baef",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 5347248,
+  "kbps": 3051,
+  "lufs": -23.2,
+  "peak": -5.9,
+  "voice_peak_lufs": -14.2,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.98,
+ "fails": []
+}
