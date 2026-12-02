@@ -1,6 +1,6 @@
 {
- "lastPostId": "2026-11-29",
- "count": 22,
+ "lastPostId": "2026-12-02",
+ "count": 23,
  "used": {
   "blessing": [
    "Psalm 115:14-15",
@@ -19,7 +19,8 @@
    "Isaiah 41:10",
    "2 Timothy 1:7",
    "Psalm 46:1",
-   "Psalm 139:14"
+   "Psalm 139:14",
+   "Isaiah 41:10"
   ],
   "person": [
    "Genesis 29:20",
@@ -40,7 +41,7 @@
   "scene:joyful": 2,
   "scene:peaceful": 1,
   "moment:reverent": 1,
-  "scene:reassuring": 2,
+  "scene:reassuring": 3,
   "moment:tender": 2
  }
 }
