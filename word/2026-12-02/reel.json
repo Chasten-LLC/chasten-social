@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-02",
+ "id": "romans-8-39",
+ "ref": "Romans 8:39",
+ "word": "χωρίζω",
+ "roman": "chōrizō",
+ "lang": "greek",
+ "sha256": "449ff09d3b15beb21d57accac6ab64d2b8f5a013a8b406890f3b6cebbf6ffdd5",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 7016888,
+  "kbps": 4004,
+  "lufs": -22.2,
+  "peak": -6.9,
+  "voice_peak_lufs": -13.4,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.86,
+ "fails": []
+}
