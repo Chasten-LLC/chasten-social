@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-03",
+ "id": "deuteronomy-6-4",
+ "ref": "Deuteronomy 6:4",
+ "word": "שָׁמַע",
+ "roman": "shama‘",
+ "lang": "hebrew",
+ "sha256": "bac03974eff42fb36ac6f6fa96aa103f2a38725846b4af857635185a22b35bc5",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 3338812,
+  "kbps": 1905,
+  "lufs": -22.5,
+  "peak": -4.9,
+  "voice_peak_lufs": -14.1,
+  "bed_lufs": -30.9
+ },
+ "fit": 1,
+ "fails": []
+}
