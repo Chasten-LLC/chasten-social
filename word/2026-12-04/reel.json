@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-04",
+ "id": "1-corinthians-13-4",
+ "ref": "1 Corinthians 13:4",
+ "word": "μακροθυμέω",
+ "roman": "makrothymeō",
+ "lang": "greek",
+ "sha256": "4c0e2d7ca10f1d2545ff6a5d6277feffe43addbe1df200560e6779539c937c65",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 6305004,
+  "kbps": 3597,
+  "lufs": -20.1,
+  "peak": -6.0,
+  "voice_peak_lufs": -13.6,
+  "bed_lufs": -30.9
+ },
+ "fit": 1,
+ "fails": []
+}
