@@ -1,0 +1,116 @@
+{
+ "id": "2026-12-04",
+ "date": "2026-12-04",
+ "kind": "world",
+ "theme": "joy",
+ "look": "golden-hour",
+ "title": "Chase God, not approval.",
+ "status": "posted",
+ "permalink": "https://www.instagram.com/p/DgiNo6goW9Y/",
+ "mediaId": "18063945107581477",
+ "note": "joy, golden hour, 9 slides, all passed first draw",
+ "audio": "How Great Is Our God by Chris Tomlin",
+ "caption": "Type Amen if one of these found you today.\n\nToday is about joy, the kind that holds steady even on a hard day. Let these sit with you a minute.\n\nGalatians 1:10, 1 Thessalonians 5:16, Romans 8:31, Psalm 30:5, Ephesians 2:10, Psalm 27:1, Psalm 37:5, Psalm 46:1 (BSB)\n\nSend this to someone who needs it today.\n\n🕯️ Chasten is a free Bible app. chasten.ai\n\n#bibleverse #faith #joy #worship",
+ "slides": [
+  {
+   "n": 1,
+   "slide": 1,
+   "line": "say-approval",
+   "kind": "said",
+   "scene": "brick-mural",
+   "text": "Chase God, not approval.",
+   "ref": "Galatians 1:10"
+  },
+  {
+   "n": 2,
+   "slide": 2,
+   "line": "1th-5-16",
+   "kind": "verse",
+   "scene": "neon",
+   "text": "Rejoice at all times.",
+   "ref": "1 Thessalonians 5:16"
+  },
+  {
+   "n": 3,
+   "slide": 3,
+   "line": "rom-8-31",
+   "kind": "verse",
+   "scene": "cardboard-sign",
+   "text": "If God is for us, who can be against us?",
+   "ref": "Romans 8:31"
+  },
+  {
+   "n": 4,
+   "slide": 4,
+   "line": "say-morning",
+   "kind": "said",
+   "scene": "tshirt-back",
+   "text": "Morning is coming. Joy comes with it.",
+   "ref": "Psalm 30:5"
+  },
+  {
+   "n": 5,
+   "slide": 5,
+   "line": "eph-2-10",
+   "kind": "verse",
+   "scene": "notebook",
+   "text": "For we are God's workmanship, created in Christ Jesus to do good works",
+   "ref": "Ephesians 2:10"
+  },
+  {
+   "n": 6,
+   "slide": 6,
+   "line": "psa-27-1",
+   "kind": "verse",
+   "scene": "sand",
+   "text": "The LORD is my light and my salvation",
+   "ref": "Psalm 27:1"
+  },
+  {
+   "n": 7,
+   "slide": 7,
+   "line": "psa-37-5",
+   "kind": "verse",
+   "scene": "candle-label",
+   "text": "Commit your way to the LORD; trust in Him, and He will do it.",
+   "ref": "Psalm 37:5"
+  },
+  {
+   "n": 8,
+   "slide": 8,
+   "line": "psa-46-1",
+   "kind": "verse",
+   "scene": "index-card",
+   "text": "God is our refuge and strength, an ever-present help in times of trouble.",
+   "ref": "Psalm 46:1"
+  },
+  {
+   "n": 9,
+   "slide": 9,
+   "line": "cta-save",
+   "kind": "cta",
+   "scene": "lunch-note",
+   "text": "Save this for the day you need it",
+   "ref": "@chasten.app"
+  }
+ ],
+ "cardUrls": [
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-04/1.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-04/2.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-04/3.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-04/4.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-04/5.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-04/6.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-04/7.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-04/8.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-04/9.jpg"
+ ],
+ "drawn": 9,
+ "cost": 1.21,
+ "facebook": {
+  "status": "posted",
+  "permalink": "https://www.facebook.com/1260378077162903/posts/122140824267477219",
+  "id": "1260378077162903_122140824267477219",
+  "note": "permalink built from post id; FACEBOOK_GET_POST lacks pages_read_engagement"
+ }
+}
