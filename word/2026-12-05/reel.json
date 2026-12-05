@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-05",
+ "id": "exodus-33-14",
+ "ref": "Exodus 33:14",
+ "word": "פָּנִים",
+ "roman": "panim",
+ "lang": "hebrew",
+ "sha256": "9d3017b275b925db8169e469fd9a0b327ff44d00132c841bec9fce4e6cae4960",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 2860712,
+  "kbps": 1632,
+  "lufs": -23.2,
+  "peak": -5.1,
+  "voice_peak_lufs": -14.6,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.98,
+ "fails": []
+}
