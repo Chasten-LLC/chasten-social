@@ -1,0 +1,115 @@
+{
+ "id": "2026-12-05",
+ "date": "2026-12-05",
+ "kind": "world",
+ "theme": "prayer",
+ "look": "warm-film",
+ "title": "He has not forgotten you.",
+ "status": "posted",
+ "permalink": "https://www.instagram.com/p/DgkyXllIRKS/",
+ "mediaId": "18099937307259631",
+ "note": "9 slides, prayer theme, warm film; slide 3 redrawn once for a white border",
+ "audio": "Holy Forever by Chris Tomlin",
+ "caption": "Which one did you need today? Tell us its number.\n\nToday is about prayer, the quiet place where we bring our tired hearts and find we were never forgotten. Take a slow breath with these.\n\nIsaiah 49:15, Lamentations 3:23, Matthew 11:28, 1 John 4:8, Matthew 11:30, Psalm 34:10, Philippians 4:4, Psalm 118:6 (BSB)\n\nSave this for the day you need it.\n\n🕯️ Chasten is a free Bible app. chasten.ai\n#bibleverse #faith #prayer #pray",
+ "slides": [
+  {
+   "n": 1,
+   "slide": 1,
+   "line": "say-forgotten",
+   "kind": "said",
+   "scene": "road-paint",
+   "text": "He has not forgotten you.",
+   "ref": "Isaiah 49:15"
+  },
+  {
+   "n": 2,
+   "slide": 2,
+   "line": "lam-3-23",
+   "kind": "verse",
+   "scene": "split-flap",
+   "text": "They are new every morning; great is Your faithfulness!",
+   "ref": "Lamentations 3:23"
+  },
+  {
+   "n": 3,
+   "slide": 3,
+   "line": "say-invitation",
+   "kind": "said",
+   "scene": "billboard",
+   "text": "Rest is not a reward. It is an invitation.",
+   "ref": "Matthew 11:28"
+  },
+  {
+   "n": 4,
+   "slide": 4,
+   "line": "1jn-4-8",
+   "kind": "verse",
+   "scene": "mug",
+   "text": "God is love.",
+   "ref": "1 John 4:8"
+  },
+  {
+   "n": 5,
+   "slide": 5,
+   "line": "mat-11-30",
+   "kind": "verse",
+   "scene": "cafe-chalkboard",
+   "text": "For My yoke is easy and My burden is light.",
+   "ref": "Matthew 11:30"
+  },
+  {
+   "n": 6,
+   "slide": 6,
+   "line": "psa-34-10",
+   "kind": "verse",
+   "scene": "mirror-marker",
+   "text": "Those who seek the LORD lack no good thing.",
+   "ref": "Psalm 34:10"
+  },
+  {
+   "n": 7,
+   "slide": 7,
+   "line": "php-4-4",
+   "kind": "verse",
+   "scene": "embroidery",
+   "text": "Rejoice in the Lord always.",
+   "ref": "Philippians 4:4"
+  },
+  {
+   "n": 8,
+   "slide": 8,
+   "line": "psa-118-6",
+   "kind": "verse",
+   "scene": "shop-window",
+   "text": "The LORD is on my side; I will not be afraid.",
+   "ref": "Psalm 118:6"
+  },
+  {
+   "n": 9,
+   "slide": 9,
+   "line": "cta-follow",
+   "kind": "cta",
+   "scene": "sidewalk-chalk",
+   "text": "Follow for a verse every day",
+   "ref": "@chasten.app"
+  }
+ ],
+ "cardUrls": [
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-05/1.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-05/2.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-05/3.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-05/4.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-05/5.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-05/6.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-05/7.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-05/8.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-05/9.jpg"
+ ],
+ "drawn": 10,
+ "cost": 1.34,
+ "facebook": {
+  "status": "posted",
+  "id": "1260378077162903_122141568261477219",
+  "note": "posted; permalink lookup denied (missing pages_read_engagement permission)"
+ }
+}

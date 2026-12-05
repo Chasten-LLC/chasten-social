@@ -1,29 +1,7 @@
 {
- "postCount": 43,
- "lastPostDate": "2026-12-04",
+ "postCount": 44,
+ "lastPostDate": "2026-12-05",
  "history": [
-  {
-   "date": "2026-10-02",
-   "theme": "hope",
-   "lines": [
-    "say-finished",
-    "isa-43-19",
-    "jhn-8-12",
-    "rom-12-12",
-    "heb-11-1",
-    "heb-10-23",
-    "say-morning"
-   ],
-   "scenes": [
-    "cafe-chalkboard",
-    "billboard",
-    "split-flap",
-    "candle-label",
-    "blackboard",
-    "fog-window",
-    "mirror-marker"
-   ]
-  },
   {
    "date": "2026-10-03",
    "theme": "love",
@@ -943,10 +921,33 @@
     "candle-label",
     "index-card"
    ]
+  },
+  {
+   "date": "2026-12-05",
+   "theme": "prayer",
+   "lines": [
+    "say-forgotten",
+    "lam-3-23",
+    "say-invitation",
+    "1jn-4-8",
+    "mat-11-30",
+    "psa-34-10",
+    "php-4-4",
+    "psa-118-6"
+   ],
+   "scenes": [
+    "road-paint",
+    "split-flap",
+    "billboard",
+    "mug",
+    "cafe-chalkboard",
+    "mirror-marker",
+    "embroidery",
+    "shop-window"
+   ]
   }
  ],
  "usedAudio": [
-  "Peace Be Still by Hope Darst",
   "Battle Belongs by Phil Wickham",
   "Goodness of God by Bethel Music",
   "Gratitude by Brandon Lake",
@@ -957,6 +958,7 @@
   "Reckless Love by Cory Asbury",
   "Trust in God by Elevation Worship",
   "Way Maker by Sinach",
-  "How Great Is Our God by Chris Tomlin"
+  "How Great Is Our God by Chris Tomlin",
+  "Holy Forever by Chris Tomlin"
  ]
 }
