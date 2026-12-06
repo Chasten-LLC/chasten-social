@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-06",
+ "id": "matthew-19-26",
+ "ref": "Matthew 19:26",
+ "word": "δυνατός",
+ "roman": "dynatos",
+ "lang": "greek",
+ "sha256": "cf772b1fa22d2c8d539d79231fc4b06e08b62c9bc755fd61a3be77f71be0901d",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 6936256,
+  "kbps": 3958,
+  "lufs": -21.1,
+  "peak": -3.9,
+  "voice_peak_lufs": -14.8,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.92,
+ "fails": []
+}
