@@ -232,8 +232,11 @@ def blessing_points(slides):
         if k == n - 1:
             pts += [(x0 + 120, 990), (x0 + 380, 1070), (x0 + 620, 980), (x0 + 800, land_y)]
         elif k % 2 == 1:
-            pts += [(x0 + 270, 900), (x0 + 480, 1030), (x0 + 680, 1000), (x0 + 760, 860), (x0 + 650, 760),
-                    (x0 + 520, 830), (x0 + 530, 960), (x0 + 680, 1050), (x0 + 900, 990)]
+            # a tall verse would meet the top of the loop, so the loop drops below it (2026-12-06)
+            dy = max(0.0, min(130.0, _verse_layout(slides[k - 1])[2] + 190 - 760))
+            loop = [(270, 900), (480, 1030), (680, 1000), (760, 860), (650, 760),
+                    (520, 830), (530, 960), (680, 1050), (900, 990)]
+            pts += [(x0 + x, y + dy) for x, y in loop]
         else:
             pts += [(x0 + 250, 960), (x0 + 520, 1080), (x0 + 780, 990)]
     return pts
