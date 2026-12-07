@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-07",
+ "id": "psalm-139-23",
+ "ref": "Psalm 139:23",
+ "word": "יָדַע",
+ "roman": "yada‘",
+ "lang": "hebrew",
+ "sha256": "69d6e03f3dda6e79a8809cc4b4fcc1ec90e974aa898e72556499fb67f6b08e20",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 6057514,
+  "kbps": 3456,
+  "lufs": -23.0,
+  "peak": -4.9,
+  "voice_peak_lufs": -14.3,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.98,
+ "fails": []
+}
