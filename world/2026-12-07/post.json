@@ -1,0 +1,115 @@
+{
+ "id": "2026-12-07",
+ "date": "2026-12-07",
+ "kind": "world",
+ "theme": "gratitude",
+ "look": "warm-film",
+ "title": "Be still and know that I am God",
+ "status": "posted",
+ "permalink": "https://www.instagram.com/p/Dgp7-0yITYf/",
+ "mediaId": "18093649214268417",
+ "note": "Gratitude, warm film, 9 slides, all passed first read, no redraws",
+ "audio": "Praise by Elevation Worship",
+ "caption": "Which one did you need today? Tell us its number.\n\nA little gratitude for the start of the week. Whatever Monday holds, there is still so much to thank Him for, even right in the middle of it.\n\nPsalm 46:10, Psalm 18:2, 1 Thessalonians 5:18, Deuteronomy 31:8, Isaiah 54:10, Revelation 21:4, John 16:33, 1 Corinthians 13:8 (BSB)\n\nSend this to someone who needs it today.\n\n🕯️ Chasten is a free Bible app. chasten.ai\n\n#bibleverse #faith #gratitude #thankful",
+ "slides": [
+  {
+   "n": 1,
+   "slide": 1,
+   "line": "psa-46-10",
+   "kind": "verse",
+   "scene": "letter-board",
+   "text": "Be still and know that I am God",
+   "ref": "Psalm 46:10"
+  },
+  {
+   "n": 2,
+   "slide": 2,
+   "line": "psa-18-2",
+   "kind": "verse",
+   "scene": "fridge-note",
+   "text": "The LORD is my rock, my fortress, and my deliverer.",
+   "ref": "Psalm 18:2"
+  },
+  {
+   "n": 3,
+   "slide": 3,
+   "line": "say-thanks",
+   "kind": "said",
+   "scene": "dashboard-note",
+   "text": "Thank Him in the middle of it.",
+   "ref": "1 Thessalonians 5:18"
+  },
+  {
+   "n": 4,
+   "slide": 4,
+   "line": "deu-31-8",
+   "kind": "verse",
+   "scene": "letter-desk",
+   "text": "He will never leave you nor forsake you.",
+   "ref": "Deuteronomy 31:8"
+  },
+  {
+   "n": 5,
+   "slide": 5,
+   "line": "isa-54-10",
+   "kind": "verse",
+   "scene": "blackboard",
+   "text": "My loving devotion will not depart from you",
+   "ref": "Isaiah 54:10"
+  },
+  {
+   "n": 6,
+   "slide": 6,
+   "line": "rev-21-4",
+   "kind": "verse",
+   "scene": "church-marquee",
+   "text": "He will wipe away every tear from their eyes",
+   "ref": "Revelation 21:4"
+  },
+  {
+   "n": 7,
+   "slide": 7,
+   "line": "say-storm",
+   "kind": "said",
+   "scene": "bus-poster",
+   "text": "Peace isn't the absence of storms. It's Jesus in them.",
+   "ref": "John 16:33"
+  },
+  {
+   "n": 8,
+   "slide": 8,
+   "line": "1co-13-8",
+   "kind": "verse",
+   "scene": "typewriter",
+   "text": "Love never fails.",
+   "ref": "1 Corinthians 13:8"
+  },
+  {
+   "n": 9,
+   "slide": 9,
+   "line": "cta-found",
+   "kind": "cta",
+   "scene": "coffee-cup",
+   "text": "Type Amen if one of these found you",
+   "ref": "@chasten.app"
+  }
+ ],
+ "cardUrls": [
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-07/1.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-07/2.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-07/3.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-07/4.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-07/5.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-07/6.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-07/7.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-07/8.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-07/9.jpg"
+ ],
+ "drawn": 9,
+ "cost": 1.21,
+ "facebook": {
+  "status": "posted",
+  "id": "1260378077162903_122142562569477219",
+  "note": "posted; permalink lookup refused (missing pages_read_engagement)"
+ }
+}
