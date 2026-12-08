@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-08",
+ "id": "john-10-10",
+ "ref": "John 10:10",
+ "word": "ζωή",
+ "roman": "zōē",
+ "lang": "greek",
+ "sha256": "9f2021d6039fb2dce1fa628a5a71d1d7a269c4a7c70fef283e5a4b5a5d01e948",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 6439291,
+  "kbps": 3674,
+  "lufs": -22.1,
+  "peak": -8.6,
+  "voice_peak_lufs": -13.6,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.92,
+ "fails": []
+}
