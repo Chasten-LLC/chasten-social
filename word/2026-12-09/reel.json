@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-09",
+ "id": "isaiah-6-8",
+ "ref": "Isaiah 6:8",
+ "word": "הִנֵּנִי",
+ "roman": "hineni",
+ "lang": "hebrew",
+ "sha256": "a57ecb1958ec42f9d45849a045522f9d9275a13684002db1846fc490da6527b2",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 4306826,
+  "kbps": 2457,
+  "lufs": -22.8,
+  "peak": -6.0,
+  "voice_peak_lufs": -14.1,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.9,
+ "fails": []
+}
