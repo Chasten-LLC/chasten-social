@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-10",
+ "id": "ephesians-4-32",
+ "ref": "Ephesians 4:32",
+ "word": "χρηστός",
+ "roman": "chrēstos",
+ "lang": "greek",
+ "sha256": "368c507c663282ef268ba311756f7cb8aaf50cd30d8cbd5a6e2a969cabd95208",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 5044864,
+  "kbps": 2878,
+  "lufs": -21.9,
+  "peak": -3.4,
+  "voice_peak_lufs": -14.7,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.92,
+ "fails": []
+}
