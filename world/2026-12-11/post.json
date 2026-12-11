@@ -1,0 +1,106 @@
+{
+ "id": "2026-12-11",
+ "date": "2026-12-11",
+ "kind": "world",
+ "theme": "peace",
+ "look": "golden-hour",
+ "title": "Loved on your best day. Loved on your worst.",
+ "status": "posted",
+ "permalink": "https://www.instagram.com/p/Dg0PMpelFol/",
+ "mediaId": "18122304488052194",
+ "note": "8 of 9 slides; slide 5 (Psalm 42:11 shop window) left out after redraw, garbled duplicate lettering in a side window both times",
+ "audio": "Peace Be Still by Hope Darst",
+ "caption": "Which slide are you keeping? Comment its number.\n\nPeace is not the absence of hard days. It is knowing you are held through every one of them.\n\nRomans 8:39, 1 Corinthians 13:4, 1 Peter 2:9, Romans 12:12, Psalm 103:12, Romans 5:20, Matthew 28:20 (BSB)\n\nSend this to someone who needs it today.\n\n🕯️ Chasten is a free Bible app. chasten.ai\n\n#bibleverse #faith #peace #bestill",
+ "slides": [
+  {
+   "n": 1,
+   "slide": 1,
+   "line": "say-loved",
+   "kind": "said",
+   "scene": "split-flap",
+   "text": "Loved on your best day. Loved on your worst.",
+   "ref": "Romans 8:39"
+  },
+  {
+   "n": 2,
+   "slide": 2,
+   "line": "1co-13-4",
+   "kind": "verse",
+   "scene": "fog-window",
+   "text": "Love is patient, love is kind.",
+   "ref": "1 Corinthians 13:4"
+  },
+  {
+   "n": 3,
+   "slide": 3,
+   "line": "1pe-2-9",
+   "kind": "verse",
+   "scene": "cafe-chalkboard",
+   "text": "But you are a chosen people",
+   "ref": "1 Peter 2:9"
+  },
+  {
+   "n": 4,
+   "slide": 4,
+   "line": "rom-12-12",
+   "kind": "verse",
+   "scene": "billboard",
+   "text": "Be joyful in hope, patient in affliction, persistent in prayer.",
+   "ref": "Romans 12:12"
+  },
+  {
+   "n": 5,
+   "slide": 6,
+   "line": "psa-103-12",
+   "kind": "verse",
+   "scene": "blackboard",
+   "text": "As far as the east is from the west, so far has He removed our transgressions from us.",
+   "ref": "Psalm 103:12"
+  },
+  {
+   "n": 6,
+   "slide": 7,
+   "line": "say-grace",
+   "kind": "said",
+   "scene": "mug",
+   "text": "Grace goes deeper than your worst day.",
+   "ref": "Romans 5:20"
+  },
+  {
+   "n": 7,
+   "slide": 8,
+   "line": "mat-28-20",
+   "kind": "verse",
+   "scene": "mirror-marker",
+   "text": "And surely I am with you always, even to the end of the age.",
+   "ref": "Matthew 28:20"
+  },
+  {
+   "n": 8,
+   "slide": 9,
+   "line": "cta-send",
+   "kind": "cta",
+   "scene": "lunch-note",
+   "text": "Send this to someone who needs it",
+   "ref": "@chasten.app"
+  }
+ ],
+ "cardUrls": [
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-11/1.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-11/2.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-11/3.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-11/4.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-11/5.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-11/6.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-11/7.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-11/8.jpg"
+ ],
+ "drawn": 10,
+ "cost": 1.34,
+ "facebook": {
+  "status": "posted",
+  "permalink": "https://www.facebook.com/122133464535477219/posts/122144537301477219",
+  "id": "1260378077162903_122144537301477219",
+  "note": "multi-photo post, 8 cards"
+ }
+}

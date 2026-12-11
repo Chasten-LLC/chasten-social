@@ -1,31 +1,7 @@
 {
- "postCount": 46,
- "lastPostDate": "2026-12-08",
+ "postCount": 47,
+ "lastPostDate": "2026-12-11",
  "history": [
-  {
-   "date": "2026-10-05",
-   "theme": "courage",
-   "lines": [
-    "psa-56-3",
-    "psa-27-1",
-    "psa-16-8",
-    "say-mountains",
-    "psa-118-6",
-    "isa-41-13",
-    "isa-43-2",
-    "say-bigger"
-   ],
-   "scenes": [
-    "billboard",
-    "blackboard",
-    "mirror-marker",
-    "fog-window",
-    "cafe-chalkboard",
-    "tshirt-back",
-    "split-flap",
-    "candle-label"
-   ]
-  },
   {
    "date": "2026-10-06",
    "theme": "identity",
@@ -945,10 +921,31 @@
     "index-card",
     "diner-napkin"
    ]
+  },
+  {
+   "date": "2026-12-11",
+   "theme": "peace",
+   "lines": [
+    "say-loved",
+    "1co-13-4",
+    "1pe-2-9",
+    "rom-12-12",
+    "psa-103-12",
+    "say-grace",
+    "mat-28-20"
+   ],
+   "scenes": [
+    "split-flap",
+    "fog-window",
+    "cafe-chalkboard",
+    "billboard",
+    "blackboard",
+    "mug",
+    "mirror-marker"
+   ]
   }
  ],
  "usedAudio": [
-  "Gratitude by Brandon Lake",
   "It Is Well by Kristene DiMarco",
   "Firm Foundation (He Won't) by Cody Carnes",
   "Who You Say I Am by Hillsong Worship",
@@ -959,6 +956,7 @@
   "How Great Is Our God by Chris Tomlin",
   "Holy Forever by Chris Tomlin",
   "Praise by Elevation Worship",
-  "I Will Trust in You by Lauren Daigle"
+  "I Will Trust in You by Lauren Daigle",
+  "Peace Be Still by Hope Darst"
  ]
 }
