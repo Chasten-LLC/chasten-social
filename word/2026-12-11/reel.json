@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-11",
+ "id": "psalm-73-26",
+ "ref": "Psalm 73:26",
+ "word": "צוּר",
+ "roman": "tsur",
+ "lang": "hebrew",
+ "sha256": "4028219b0b321b7612781eaa6e5b098a866995593912e8f0f3e3d61b25492435",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 4374038,
+  "kbps": 2496,
+  "lufs": -23.1,
+  "peak": -6.1,
+  "voice_peak_lufs": -14.3,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.94,
+ "fails": []
+}
