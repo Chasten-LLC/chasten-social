@@ -1,29 +1,7 @@
 {
- "postCount": 47,
- "lastPostDate": "2026-12-11",
+ "postCount": 48,
+ "lastPostDate": "2026-12-12",
  "history": [
-  {
-   "date": "2026-10-06",
-   "theme": "identity",
-   "lines": [
-    "say-approval",
-    "hab-2-3",
-    "php-1-6",
-    "2co-5-17",
-    "eph-2-10",
-    "say-still-his",
-    "psa-139-14"
-   ],
-   "scenes": [
-    "church-marquee",
-    "bus-poster",
-    "typewriter",
-    "dashboard-note",
-    "index-card",
-    "embroidery",
-    "neon"
-   ]
-  },
   {
    "date": "2026-10-07",
    "theme": "presence",
@@ -943,10 +921,33 @@
     "mug",
     "mirror-marker"
    ]
+  },
+  {
+   "date": "2026-12-12",
+   "theme": "strength",
+   "lines": [
+    "neh-8-10",
+    "psa-42-11",
+    "2co-12-9",
+    "say-mountains",
+    "mic-6-8",
+    "psa-46-11",
+    "jhn-10-10",
+    "say-held"
+   ],
+   "scenes": [
+    "cardboard-sign",
+    "letter-board",
+    "bus-poster",
+    "fridge-note",
+    "blackboard",
+    "church-marquee",
+    "letter-desk",
+    "dashboard-note"
+   ]
   }
  ],
  "usedAudio": [
-  "It Is Well by Kristene DiMarco",
   "Firm Foundation (He Won't) by Cody Carnes",
   "Who You Say I Am by Hillsong Worship",
   "Holy Forever by Chris Tomlin",
@@ -957,6 +958,7 @@
   "Holy Forever by Chris Tomlin",
   "Praise by Elevation Worship",
   "I Will Trust in You by Lauren Daigle",
-  "Peace Be Still by Hope Darst"
+  "Peace Be Still by Hope Darst",
+  "Battle Belongs by Phil Wickham"
  ]
 }
