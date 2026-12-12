@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-12",
+ "id": "romans-10-9",
+ "ref": "Romans 10:9",
+ "word": "σώζω",
+ "roman": "sōzō",
+ "lang": "greek",
+ "sha256": "e641964089db1828d1de7955a19f1b6594ae8f86c2f2b8fde65a55d00d1f651d",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 4577307,
+  "kbps": 2612,
+  "lufs": -22.2,
+  "peak": -5.2,
+  "voice_peak_lufs": -13.5,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.86,
+ "fails": []
+}
