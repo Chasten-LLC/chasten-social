@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-13",
+ "id": "proverbs-17-17",
+ "ref": "Proverbs 17:17",
+ "word": "רֵעַ",
+ "roman": "rea‘",
+ "lang": "hebrew",
+ "sha256": "c428fc971cfa8c290db36bf978924efecd167c906542ed38458c0a6c1ba5c797",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 4206174,
+  "kbps": 2400,
+  "lufs": -23.0,
+  "peak": -4.2,
+  "voice_peak_lufs": -14.1,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.98,
+ "fails": []
+}
