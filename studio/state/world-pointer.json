@@ -1,31 +1,7 @@
 {
- "postCount": 48,
- "lastPostDate": "2026-12-12",
+ "postCount": 49,
+ "lastPostDate": "2026-12-14",
  "history": [
-  {
-   "date": "2026-10-07",
-   "theme": "presence",
-   "lines": [
-    "say-brave",
-    "psa-145-18",
-    "isa-49-15",
-    "psa-46-11",
-    "say-held",
-    "isa-41-10",
-    "psa-34-18",
-    "mat-28-20"
-   ],
-   "scenes": [
-    "shop-window",
-    "brick-mural",
-    "diner-napkin",
-    "letter-board",
-    "cardboard-sign",
-    "letter-desk",
-    "sand",
-    "notebook"
-   ]
-  },
   {
    "date": "2026-10-08",
    "theme": "grace",
@@ -945,10 +921,33 @@
     "letter-desk",
     "dashboard-note"
    ]
+  },
+  {
+   "date": "2026-12-14",
+   "theme": "hope",
+   "lines": [
+    "say-finished",
+    "isa-43-2",
+    "ecc-3-11",
+    "isa-43-19",
+    "1th-5-17",
+    "jhn-8-12",
+    "say-bigger",
+    "heb-11-1"
+   ],
+   "scenes": [
+    "shop-window",
+    "candle-label",
+    "neon",
+    "index-card",
+    "brick-mural",
+    "tshirt-back",
+    "notebook",
+    "typewriter"
+   ]
   }
  ],
  "usedAudio": [
-  "Firm Foundation (He Won't) by Cody Carnes",
   "Who You Say I Am by Hillsong Worship",
   "Holy Forever by Chris Tomlin",
   "Reckless Love by Cory Asbury",
@@ -959,6 +958,7 @@
   "Praise by Elevation Worship",
   "I Will Trust in You by Lauren Daigle",
   "Peace Be Still by Hope Darst",
-  "Battle Belongs by Phil Wickham"
+  "Battle Belongs by Phil Wickham",
+  "Goodness of God by Bethel Music"
  ]
 }
