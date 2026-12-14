@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-14",
+ "id": "john-15-13",
+ "ref": "John 15:13",
+ "word": "φίλος",
+ "roman": "philos",
+ "lang": "greek",
+ "sha256": "05494aff470737b5446ed698368b9663da807496b26565b053bc8c88ca8187ff",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 2712198,
+  "kbps": 1547,
+  "lufs": -23.1,
+  "peak": -5.3,
+  "voice_peak_lufs": -14.2,
+  "bed_lufs": -30.9
+ },
+ "fit": 1,
+ "fails": []
+}
