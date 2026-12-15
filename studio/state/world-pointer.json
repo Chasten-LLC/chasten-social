@@ -1,31 +1,7 @@
 {
- "postCount": 49,
- "lastPostDate": "2026-12-14",
+ "postCount": 50,
+ "lastPostDate": "2026-12-15",
  "history": [
-  {
-   "date": "2026-10-08",
-   "theme": "grace",
-   "lines": [
-    "say-grace",
-    "1jn-1-9",
-    "rom-8-1",
-    "say-heard",
-    "deu-31-8",
-    "psa-103-12",
-    "php-4-19",
-    "eph-2-8"
-   ],
-   "scenes": [
-    "tshirt-back",
-    "split-flap",
-    "billboard",
-    "fridge-note",
-    "candle-label",
-    "blackboard",
-    "cafe-chalkboard",
-    "mirror-marker"
-   ]
-  },
   {
    "date": "2026-10-09",
    "theme": "guidance",
@@ -945,10 +921,31 @@
     "notebook",
     "typewriter"
    ]
+  },
+  {
+   "date": "2026-12-15",
+   "theme": "love",
+   "lines": [
+    "say-brave",
+    "isa-40-29",
+    "jhn-14-27",
+    "psa-32-8",
+    "psa-147-3",
+    "psa-23-1",
+    "say-still-his"
+   ],
+   "scenes": [
+    "sand",
+    "mirror-marker",
+    "cafe-chalkboard",
+    "billboard",
+    "diner-napkin",
+    "fridge-note",
+    "road-paint"
+   ]
   }
  ],
  "usedAudio": [
-  "Who You Say I Am by Hillsong Worship",
   "Holy Forever by Chris Tomlin",
   "Reckless Love by Cory Asbury",
   "Trust in God by Elevation Worship",
@@ -959,6 +956,7 @@
   "I Will Trust in You by Lauren Daigle",
   "Peace Be Still by Hope Darst",
   "Battle Belongs by Phil Wickham",
-  "Goodness of God by Bethel Music"
+  "Goodness of God by Bethel Music",
+  "Gratitude by Brandon Lake"
  ]
 }

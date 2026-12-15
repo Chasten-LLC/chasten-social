@@ -1,0 +1,106 @@
+{
+ "id": "2026-12-15",
+ "date": "2026-12-15",
+ "kind": "world",
+ "theme": "love",
+ "look": "bw",
+ "title": "Brave doesn't mean unafraid. It means not alone.",
+ "status": "posted",
+ "permalink": "https://www.instagram.com/p/Dg-iVEXIeZt/",
+ "mediaId": "18119269082272655",
+ "note": "8 of 9 slides posted; slide 4 (Romans 8:1) left out after redraw still had letters clipped; slide 5 redrawn once",
+ "audio": "Gratitude by Brandon Lake",
+ "caption": "Which one did you need today? Tell us its number.\n\nToday is about love, the kind that stays. You are still His and still loved, on the brave days and the tired ones.\n\nJoshua 1:9, Isaiah 40:29, John 14:27, Psalm 32:8, Psalm 147:3, Psalm 23:1, Isaiah 43:1 (BSB)\n\nSend this to someone who needs it today.\n\n🕯️ Chasten is a free Bible app. chasten.ai\n\n#bibleverse #faith #godslove",
+ "slides": [
+  {
+   "n": 1,
+   "slide": 1,
+   "line": "say-brave",
+   "kind": "said",
+   "scene": "sand",
+   "text": "Brave doesn't mean unafraid. It means not alone.",
+   "ref": "Joshua 1:9"
+  },
+  {
+   "n": 2,
+   "slide": 2,
+   "line": "isa-40-29",
+   "kind": "verse",
+   "scene": "mirror-marker",
+   "text": "He gives power to the faint and increases the strength of the weak.",
+   "ref": "Isaiah 40:29"
+  },
+  {
+   "n": 3,
+   "slide": 3,
+   "line": "jhn-14-27",
+   "kind": "verse",
+   "scene": "cafe-chalkboard",
+   "text": "Peace I leave with you; My peace I give to you.",
+   "ref": "John 14:27"
+  },
+  {
+   "n": 4,
+   "slide": 5,
+   "line": "psa-32-8",
+   "kind": "verse",
+   "scene": "billboard",
+   "text": "I will instruct you and teach you the way you should go",
+   "ref": "Psalm 32:8"
+  },
+  {
+   "n": 5,
+   "slide": 6,
+   "line": "psa-147-3",
+   "kind": "verse",
+   "scene": "diner-napkin",
+   "text": "He heals the brokenhearted and binds up their wounds.",
+   "ref": "Psalm 147:3"
+  },
+  {
+   "n": 6,
+   "slide": 7,
+   "line": "psa-23-1",
+   "kind": "verse",
+   "scene": "fridge-note",
+   "text": "The LORD is my shepherd; I shall not want.",
+   "ref": "Psalm 23:1"
+  },
+  {
+   "n": 7,
+   "slide": 8,
+   "line": "say-still-his",
+   "kind": "said",
+   "scene": "road-paint",
+   "text": "Still His. Still loved.",
+   "ref": "Isaiah 43:1"
+  },
+  {
+   "n": 8,
+   "slide": 9,
+   "line": "cta-found",
+   "kind": "cta",
+   "scene": "door-note",
+   "text": "Type Amen if one of these found you",
+   "ref": "@chasten.app"
+  }
+ ],
+ "cardUrls": [
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-15/1.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-15/2.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-15/3.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-15/4.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-15/5.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-15/6.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-15/7.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-15/8.jpg"
+ ],
+ "drawn": 11,
+ "cost": 1.47,
+ "facebook": {
+  "status": "posted",
+  "permalink": "https://www.facebook.com/122133464535477219/posts/122146244661477219",
+  "id": "1260378077162903_122146244661477219",
+  "note": "multi-photo post, 8 cards"
+ }
+}
