@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-15",
+ "id": "psalm-27-14",
+ "ref": "Psalm 27:14",
+ "word": "קָוָה",
+ "roman": "qavah",
+ "lang": "hebrew",
+ "sha256": "aaf877ee4b9b82439b7e8a66df04f5cb318a7688bb248a55e639fb75d17367d8",
+ "app": "cd544ec",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 3518240,
+  "kbps": 2007,
+  "lufs": -23.3,
+  "peak": -4.6,
+  "voice_peak_lufs": -14.7,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.98,
+ "fails": []
+}
