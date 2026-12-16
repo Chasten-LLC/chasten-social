@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-16",
+ "id": "romans-15-13",
+ "ref": "Romans 15:13",
+ "word": "ἐλπίς",
+ "roman": "elpis",
+ "lang": "greek",
+ "sha256": "de2861f063ccc71237738e32d21a161e4cdd4b64c77d7c2ad9a86d22bd3d4eac",
+ "app": "9857e077",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 6218893,
+  "kbps": 3548,
+  "lufs": -21.4,
+  "peak": -3.3,
+  "voice_peak_lufs": -14.6,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.9,
+ "fails": []
+}
