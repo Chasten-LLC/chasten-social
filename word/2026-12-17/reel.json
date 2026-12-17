@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-17",
+ "id": "ezekiel-36-26",
+ "ref": "Ezekiel 36:26",
+ "word": "רוּחַ",
+ "roman": "ruach",
+ "lang": "hebrew",
+ "sha256": "aafaf285c6bd6b2806170509ca735c4ab54ac800ca79b18e5ef4509c328cbb67",
+ "app": "9857e077",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 3446633,
+  "kbps": 1967,
+  "lufs": -23.3,
+  "peak": -5.8,
+  "voice_peak_lufs": -14.2,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.9,
+ "fails": []
+}
