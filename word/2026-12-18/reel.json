@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-18",
+ "id": "john-1-1",
+ "ref": "John 1:1",
+ "word": "λόγος",
+ "roman": "logos",
+ "lang": "greek",
+ "sha256": "80b4f45122d41e17c31ce89511bd008fb0649d8cd9dba421d912b723b720d5ec",
+ "app": "9857e077",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 2602848,
+  "kbps": 1485,
+  "lufs": -23.1,
+  "peak": -5.2,
+  "voice_peak_lufs": -14.1,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.98,
+ "fails": []
+}
