@@ -1,29 +1,7 @@
 {
- "postCount": 50,
- "lastPostDate": "2026-12-15",
+ "postCount": 51,
+ "lastPostDate": "2026-12-18",
  "history": [
-  {
-   "date": "2026-10-09",
-   "theme": "guidance",
-   "lines": [
-    "ecc-3-11",
-    "say-his-plan",
-    "say-plan",
-    "jas-1-5",
-    "1th-5-17",
-    "php-4-4",
-    "mic-6-8"
-   ],
-   "scenes": [
-    "neon",
-    "road-paint",
-    "fog-window",
-    "typewriter",
-    "dashboard-note",
-    "mug",
-    "index-card"
-   ]
-  },
   {
    "date": "2026-10-10",
    "theme": "timing",
@@ -943,10 +921,33 @@
     "fridge-note",
     "road-paint"
    ]
+  },
+  {
+   "date": "2026-12-18",
+   "theme": "rest",
+   "lines": [
+    "say-approval",
+    "say-morning",
+    "psa-121-2",
+    "exo-33-14",
+    "psa-23-3",
+    "jhn-11-35",
+    "rom-8-1",
+    "psa-16-8"
+   ],
+   "scenes": [
+    "split-flap",
+    "church-marquee",
+    "blackboard",
+    "letter-board",
+    "mug",
+    "fog-window",
+    "dashboard-note",
+    "bus-poster"
+   ]
   }
  ],
  "usedAudio": [
-  "Holy Forever by Chris Tomlin",
   "Reckless Love by Cory Asbury",
   "Trust in God by Elevation Worship",
   "Way Maker by Sinach",
@@ -957,6 +958,7 @@
   "Peace Be Still by Hope Darst",
   "Battle Belongs by Phil Wickham",
   "Goodness of God by Bethel Music",
-  "Gratitude by Brandon Lake"
+  "Gratitude by Brandon Lake",
+  "It Is Well by Kristene DiMarco"
  ]
 }
