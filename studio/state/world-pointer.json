@@ -1,31 +1,7 @@
 {
- "postCount": 51,
- "lastPostDate": "2026-12-18",
+ "postCount": 52,
+ "lastPostDate": "2026-12-19",
  "history": [
-  {
-   "date": "2026-10-10",
-   "theme": "timing",
-   "lines": [
-    "say-mercies",
-    "psa-42-11",
-    "1pe-2-9",
-    "1th-5-16",
-    "psa-18-2",
-    "say-working",
-    "rev-21-4",
-    "mat-6-33"
-   ],
-   "scenes": [
-    "sand",
-    "bus-poster",
-    "embroidery",
-    "cardboard-sign",
-    "brick-mural",
-    "notebook",
-    "church-marquee",
-    "letter-board"
-   ]
-  },
   {
    "date": "2026-10-12",
    "theme": "joy",
@@ -945,10 +921,31 @@
     "dashboard-note",
     "bus-poster"
    ]
+  },
+  {
+   "date": "2026-12-19",
+   "theme": "courage",
+   "lines": [
+    "isa-41-10",
+    "say-his-plan",
+    "rom-8-31",
+    "psa-27-1",
+    "1jn-1-9",
+    "jer-31-3",
+    "say-mercies"
+   ],
+   "scenes": [
+    "shop-window",
+    "index-card",
+    "notebook",
+    "cardboard-sign",
+    "candle-label",
+    "brick-mural",
+    "letter-desk"
+   ]
   }
  ],
  "usedAudio": [
-  "Reckless Love by Cory Asbury",
   "Trust in God by Elevation Worship",
   "Way Maker by Sinach",
   "How Great Is Our God by Chris Tomlin",
@@ -959,6 +956,7 @@
   "Battle Belongs by Phil Wickham",
   "Goodness of God by Bethel Music",
   "Gratitude by Brandon Lake",
-  "It Is Well by Kristene DiMarco"
+  "It Is Well by Kristene DiMarco",
+  "Firm Foundation (He Won't) by Cody Carnes"
  ]
 }

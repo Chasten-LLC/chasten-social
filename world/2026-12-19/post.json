@@ -1,0 +1,106 @@
+{
+ "id": "2026-12-19",
+ "date": "2026-12-19",
+ "kind": "world",
+ "theme": "courage",
+ "look": "warm-film",
+ "title": "Do not fear, for I am with you",
+ "status": "posted",
+ "permalink": "https://www.instagram.com/p/DhI1gpSoRyW/",
+ "mediaId": "17913164829334295",
+ "note": "courage, warm film, 8 slides; slide 5 (Psalm 118:6) left out after redraw (brand label, then film-border edge numbers)",
+ "audio": "Firm Foundation (He Won't) by Cody Carnes",
+ "caption": "Which slide are you keeping? Comment its number.\n\nCourage does not mean the fear is gone. It means you are not facing it alone, and the One beside you has never once let go.\n\nIsaiah 41:10, Proverbs 19:21, Romans 8:31, Psalm 27:1, 1 John 1:9, Jeremiah 31:3, Lamentations 3:23 (BSB)\n\nSend this to someone who needs it today.\n\n🕯️ Chasten is a free Bible app. chasten.ai\n\n#bibleverse #faith #courage #faithoverfear",
+ "slides": [
+  {
+   "n": 1,
+   "slide": 1,
+   "line": "isa-41-10",
+   "kind": "verse",
+   "scene": "shop-window",
+   "text": "Do not fear, for I am with you",
+   "ref": "Isaiah 41:10"
+  },
+  {
+   "n": 2,
+   "slide": 2,
+   "line": "say-his-plan",
+   "kind": "said",
+   "scene": "index-card",
+   "text": "His plan. My trust.",
+   "ref": "Proverbs 19:21"
+  },
+  {
+   "n": 3,
+   "slide": 3,
+   "line": "rom-8-31",
+   "kind": "verse",
+   "scene": "notebook",
+   "text": "If God is for us, who can be against us?",
+   "ref": "Romans 8:31"
+  },
+  {
+   "n": 4,
+   "slide": 4,
+   "line": "psa-27-1",
+   "kind": "verse",
+   "scene": "cardboard-sign",
+   "text": "The LORD is my light and my salvation",
+   "ref": "Psalm 27:1"
+  },
+  {
+   "n": 5,
+   "slide": 6,
+   "line": "1jn-1-9",
+   "kind": "verse",
+   "scene": "candle-label",
+   "text": "He is faithful and just to forgive us our sins",
+   "ref": "1 John 1:9"
+  },
+  {
+   "n": 6,
+   "slide": 7,
+   "line": "jer-31-3",
+   "kind": "verse",
+   "scene": "brick-mural",
+   "text": "I have loved you with an everlasting love",
+   "ref": "Jeremiah 31:3"
+  },
+  {
+   "n": 7,
+   "slide": 8,
+   "line": "say-mercies",
+   "kind": "said",
+   "scene": "letter-desk",
+   "text": "New mercies. New morning. Same faithful God.",
+   "ref": "Lamentations 3:23"
+  },
+  {
+   "n": 8,
+   "slide": 9,
+   "line": "cta-send",
+   "kind": "cta",
+   "scene": "sidewalk-chalk",
+   "text": "Send this to someone who needs it",
+   "ref": "@chasten.app"
+  }
+ ],
+ "cardUrls": [
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-19/1.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-19/2.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-19/3.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-19/4.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-19/5.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-19/6.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-19/7.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-19/8.jpg"
+ ],
+ "drawn": 10,
+ "cost": 1.34,
+ "facebook": {
+  "status": "posted",
+  "permalink": "https://www.facebook.com/122133464535477219/posts/122147895663477219",
+  "id": "1260378077162903_122147895663477219",
+  "note": "8 photos to Chasten Page"
+ }
+}
