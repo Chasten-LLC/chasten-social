@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-19",
+ "id": "isaiah-55-8",
+ "ref": "Isaiah 55:8",
+ "word": "מַחֲשָׁבָה",
+ "roman": "machashavah",
+ "lang": "hebrew",
+ "sha256": "b2f5ebe101d74c0d33234a1f88c1daa4ff3a3a13c4d012e912861cd34333cef6",
+ "app": "9857e077",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 4092924,
+  "kbps": 2335,
+  "lufs": -21.9,
+  "peak": -1.7,
+  "voice_peak_lufs": -14.8,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.92,
+ "fails": []
+}
