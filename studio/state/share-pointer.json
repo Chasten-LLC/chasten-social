@@ -1,6 +1,6 @@
 {
- "lastPostId": "2026-12-17",
- "count": 30,
+ "lastPostId": "2026-12-20",
+ "count": 31,
  "used": {
   "blessing": [
    "Psalm 115:14-15",
@@ -12,7 +12,8 @@
    "Psalm 4:8",
    "Psalm 29:11",
    "Philippians 4:7",
-   "Psalm 115:14-15"
+   "Psalm 115:14-15",
+   "Psalm 20:1"
   ],
   "thought": [
    "2 Timothy 1:7",
@@ -40,8 +41,8 @@
   ]
  },
  "turn": {
-  "scene": 10,
-  "line": 10,
+  "scene": 11,
+  "line": 11,
   "scene:confident": 2,
   "couple": 10,
   "moment:joyful": 4,
