@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-20",
+ "id": "luke-19-10",
+ "ref": "Luke 19:10",
+ "word": "ζητέω",
+ "roman": "zēteō",
+ "lang": "greek",
+ "sha256": "4a03ace52dd4b9e6a78faf7b32432fffa96df4a819374add674ded1465c11bc8",
+ "app": "9857e077",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 4132939,
+  "kbps": 2358,
+  "lufs": -21.6,
+  "peak": -3.9,
+  "voice_peak_lufs": -13.8,
+  "bed_lufs": -30.9
+ },
+ "fit": 1,
+ "fails": []
+}
