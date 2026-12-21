@@ -1,31 +1,7 @@
 {
- "postCount": 52,
- "lastPostDate": "2026-12-19",
+ "postCount": 53,
+ "lastPostDate": "2026-12-21",
  "history": [
-  {
-   "date": "2026-10-12",
-   "theme": "joy",
-   "lines": [
-    "psa-107-1",
-    "say-tomorrow",
-    "say-morning",
-    "jhn-11-35",
-    "1jn-4-8",
-    "1co-13-8",
-    "jhn-10-10",
-    "psa-147-3"
-   ],
-   "scenes": [
-    "shop-window",
-    "billboard",
-    "split-flap",
-    "fridge-note",
-    "letter-desk",
-    "mirror-marker",
-    "cafe-chalkboard",
-    "candle-label"
-   ]
-  },
   {
    "date": "2026-10-13",
    "theme": "prayer",
@@ -943,10 +919,31 @@
     "brick-mural",
     "letter-desk"
    ]
+  },
+  {
+   "date": "2026-12-21",
+   "theme": "identity",
+   "lines": [
+    "say-heard",
+    "psa-119-105",
+    "2co-5-17",
+    "eph-2-8",
+    "eph-6-10",
+    "eph-2-10",
+    "say-chapter"
+   ],
+   "scenes": [
+    "sand",
+    "billboard",
+    "fridge-note",
+    "mirror-marker",
+    "diner-napkin",
+    "cafe-chalkboard",
+    "neon"
+   ]
   }
  ],
  "usedAudio": [
-  "Trust in God by Elevation Worship",
   "Way Maker by Sinach",
   "How Great Is Our God by Chris Tomlin",
   "Holy Forever by Chris Tomlin",
@@ -957,6 +954,7 @@
   "Goodness of God by Bethel Music",
   "Gratitude by Brandon Lake",
   "It Is Well by Kristene DiMarco",
-  "Firm Foundation (He Won't) by Cody Carnes"
+  "Firm Foundation (He Won't) by Cody Carnes",
+  "Who You Say I Am by Hillsong Worship"
  ]
 }

@@ -1,0 +1,106 @@
+{
+ "id": "2026-12-21",
+ "date": "2026-12-21",
+ "kind": "world",
+ "theme": "identity",
+ "look": "warm-film",
+ "title": "Your prayers are heard.",
+ "status": "posted",
+ "permalink": "https://www.instagram.com/p/DhN_H1zlPzi/",
+ "mediaId": "17920362834471967",
+ "note": "8 slides; typewriter slide (Psalm 94:19) left out after redraw still showed brand lettering",
+ "audio": "Who You Say I Am by Hillsong Worship",
+ "caption": "Type Amen if one of these found you today.\n\nBefore the world tells you who you are, God already has. You are seen, made new, and held by grace.\n\n1 John 5:14, Psalm 119:105, 2 Corinthians 5:17, Ephesians 2:8, Ephesians 6:10, Ephesians 2:10, Proverbs 16:9 (BSB)\n\nSave this for the day you need it.\n\n🕯️ Chasten is a free Bible app. chasten.ai\n\n#bibleverse #faith #identityinchrist #childofgod",
+ "slides": [
+  {
+   "n": 1,
+   "slide": 1,
+   "line": "say-heard",
+   "kind": "said",
+   "scene": "sand",
+   "text": "Your prayers are heard.",
+   "ref": "1 John 5:14"
+  },
+  {
+   "n": 2,
+   "slide": 2,
+   "line": "psa-119-105",
+   "kind": "verse",
+   "scene": "billboard",
+   "text": "Your word is a lamp to my feet and a light to my path.",
+   "ref": "Psalm 119:105"
+  },
+  {
+   "n": 3,
+   "slide": 3,
+   "line": "2co-5-17",
+   "kind": "verse",
+   "scene": "fridge-note",
+   "text": "If anyone is in Christ, he is a new creation.",
+   "ref": "2 Corinthians 5:17"
+  },
+  {
+   "n": 4,
+   "slide": 4,
+   "line": "eph-2-8",
+   "kind": "verse",
+   "scene": "mirror-marker",
+   "text": "For it is by grace you have been saved through faith",
+   "ref": "Ephesians 2:8"
+  },
+  {
+   "n": 5,
+   "slide": 5,
+   "line": "eph-6-10",
+   "kind": "verse",
+   "scene": "diner-napkin",
+   "text": "Be strong in the Lord and in His mighty power.",
+   "ref": "Ephesians 6:10"
+  },
+  {
+   "n": 6,
+   "slide": 7,
+   "line": "eph-2-10",
+   "kind": "verse",
+   "scene": "cafe-chalkboard",
+   "text": "For we are God's workmanship, created in Christ Jesus to do good works",
+   "ref": "Ephesians 2:10"
+  },
+  {
+   "n": 7,
+   "slide": 8,
+   "line": "say-chapter",
+   "kind": "said",
+   "scene": "neon",
+   "text": "Let Him write the next chapter.",
+   "ref": "Proverbs 16:9"
+  },
+  {
+   "n": 8,
+   "slide": 9,
+   "line": "cta-save",
+   "kind": "cta",
+   "scene": "coffee-cup",
+   "text": "Save this for the day you need it",
+   "ref": "@chasten.app"
+  }
+ ],
+ "cardUrls": [
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-21/1.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-21/2.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-21/3.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-21/4.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-21/5.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-21/6.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-21/7.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-21/8.jpg"
+ ],
+ "drawn": 10,
+ "cost": 1.34,
+ "facebook": {
+  "status": "posted",
+  "permalink": "https://www.facebook.com/122133464535477219/posts/122148837759477219",
+  "id": "1260378077162903_122148837759477219",
+  "note": "8 photo post on Chasten page"
+ }
+}
