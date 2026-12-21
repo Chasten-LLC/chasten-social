@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-21",
+ "id": "isaiah-53-5",
+ "ref": "Isaiah 53:5",
+ "word": "רָפָא",
+ "roman": "rapha’",
+ "lang": "hebrew",
+ "sha256": "d4d88798cb22b8e49b5075355a4e0e154bcf19f02dedaecf2f18a6015e611145",
+ "app": "9857e077",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 3187770,
+  "kbps": 1819,
+  "lufs": -23.1,
+  "peak": -3.0,
+  "voice_peak_lufs": -14.9,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.82,
+ "fails": []
+}
