@@ -1,0 +1,116 @@
+{
+ "id": "2026-12-22",
+ "date": "2026-12-22",
+ "kind": "world",
+ "theme": "presence",
+ "look": "bw",
+ "title": "He has not forgotten you.",
+ "status": "posted",
+ "permalink": "https://www.instagram.com/p/DhQj5tkFIEb/",
+ "mediaId": "18082348757433651",
+ "note": "9 slides posted; slide 7 redrawn once for stray dashboard numerals",
+ "audio": "Holy Forever by Chris Tomlin",
+ "caption": "Which one did you need today? Tell us its number.\n\nOn the lonely days and the loud ones, God is still near. You are not forgotten, and you are not alone.\n\nIsaiah 49:15, Psalm 94:19, John 16:33, Psalm 46:1, Isaiah 54:10, Psalm 145:18, Psalm 34:18, Deuteronomy 31:8 (BSB)\n\nShare it with someone who is carrying a lot.\n\n🕯️ Chasten is a free Bible app. chasten.ai\n\n#bibleverse #faith #comfort #godisfaithful",
+ "slides": [
+  {
+   "n": 1,
+   "slide": 1,
+   "line": "say-forgotten",
+   "kind": "said",
+   "scene": "tshirt-back",
+   "text": "He has not forgotten you.",
+   "ref": "Isaiah 49:15"
+  },
+  {
+   "n": 2,
+   "slide": 2,
+   "line": "psa-94-19",
+   "kind": "verse",
+   "scene": "letter-board",
+   "text": "When anxiety overwhelms me, Your consolation delights my soul.",
+   "ref": "Psalm 94:19"
+  },
+  {
+   "n": 3,
+   "slide": 3,
+   "line": "say-storm",
+   "kind": "said",
+   "scene": "split-flap",
+   "text": "Peace isn't the absence of storms. It's Jesus in them.",
+   "ref": "John 16:33"
+  },
+  {
+   "n": 4,
+   "slide": 4,
+   "line": "psa-46-1",
+   "kind": "verse",
+   "scene": "typewriter",
+   "text": "God is our refuge and strength, an ever-present help in times of trouble.",
+   "ref": "Psalm 46:1"
+  },
+  {
+   "n": 5,
+   "slide": 5,
+   "line": "isa-54-10",
+   "kind": "verse",
+   "scene": "mug",
+   "text": "My loving devotion will not depart from you",
+   "ref": "Isaiah 54:10"
+  },
+  {
+   "n": 6,
+   "slide": 6,
+   "line": "psa-145-18",
+   "kind": "verse",
+   "scene": "church-marquee",
+   "text": "The LORD is near to all who call on Him",
+   "ref": "Psalm 145:18"
+  },
+  {
+   "n": 7,
+   "slide": 7,
+   "line": "psa-34-18",
+   "kind": "verse",
+   "scene": "dashboard-note",
+   "text": "The LORD is near to the brokenhearted",
+   "ref": "Psalm 34:18"
+  },
+  {
+   "n": 8,
+   "slide": 8,
+   "line": "deu-31-8",
+   "kind": "verse",
+   "scene": "blackboard",
+   "text": "He will never leave you nor forsake you.",
+   "ref": "Deuteronomy 31:8"
+  },
+  {
+   "n": 9,
+   "slide": 9,
+   "line": "cta-follow",
+   "kind": "cta",
+   "scene": "door-note",
+   "text": "Follow for a verse every day",
+   "ref": "@chasten.app"
+  }
+ ],
+ "cardUrls": [
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-22/1.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-22/2.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-22/3.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-22/4.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-22/5.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-22/6.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-22/7.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-22/8.jpg",
+  "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/2026-12-22/9.jpg"
+ ],
+ "drawn": 10,
+ "cost": 1.34,
+ "facebook": {
+  "status": "posted",
+  "permalink": "https://www.facebook.com/122133464535477219/posts/122149344243477219",
+  "id": "1260378077162903_122149344243477219",
+  "note": "multi-photo post to Chasten page"
+ }
+}
