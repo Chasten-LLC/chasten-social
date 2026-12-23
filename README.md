@@ -98,8 +98,7 @@ returns to standard time on 2026-11-01.
 | When | Post |
 |---|---|
 | 7 AM, any day | The video Ric approved for that date, when there is one |
-| 7 AM, Thu and Sat | Stop on your verse, made by the cloud |
-| 11 AM, Mon, Tue, Fri, Sat | Scripture in the world |
+| 11 AM, any day | The carousel Ric approved for that date (`world/<date>/staged.json`), when there is one |
 | Everything else | Rest |
 
 **Approved videos.** Finished videos are made on the Mac and pushed to the `reel-media` branch.
@@ -107,20 +106,24 @@ Once Ric says yes to a video and its day, `python3 tools/morning.py approve W --
 `approved/<date>.json` with the caption, the public URLs and the file's fingerprint. That morning
 the 7 AM task posts it, and refuses anything but the exact file he watched. No record, no post.
 
+The cloud makes nothing by itself. The verse reel is built on the Mac with
+`python3 tools/morning.py plan W --date D --format reel` and `render W`, then queued like any other
+video, with `--bg <background>` so its scene rests before it comes back.
+
 ## The 7 AM post
 
 `tools/morning.py` plans, draws (Mondays), renders, checks and records the post;
 `docs/routine-prompt.md` holds the live routine's instructions: the cloud task reads
 that file from main on every run, so an edit pushed to main is live the next morning.
-Ric stopped the five carousels on 2026-12-23; `WEEK` in `tools/morning.py` has those days as
-`rest`, and the code and pools stay.
+Ric stopped everything the cloud made by itself on 2026-12-23; `WEEK` in `tools/morning.py` has
+every day as `rest`, and the code and pools stay.
 
 | Day | Format | What it is |
 |---|---|---|
 | Mon, stopped | Swipe to reveal | A candid photo of young women of faith, mosaic to sharp, the verse revealed inside it. The photo is drawn by gemini-3-pro-image each week (about $0.13), unless Ric approved one in advance in `studio/morning/staged/<date>-<moment>.jpg` |
 | Tue, stopped | Follow the line | A question, four answers, four colored lines that tangle across slides to four verses |
 | Wed, stopped | Swipe to zoom in | "You're THIS close to..." and a verse between the fingertips of a halftone hand |
-| Thu, Sat | Stop on your verse | An 11.5 second reel: 44 verses spin past over a slow moving scene with a wheel's tick, slow down and land on one that stays. Holding the screen stops on another |
+| Queued by hand | Stop on your verse | An 11.5 second reel: 44 verses spin past over a slow moving scene with a wheel's tick, slow down and land on one that stays. Holding the screen stops on another |
 | Fri, stopped | Hold the dots: sunrise | A ten-frame flipbook of a drawn sunrise that ends on a morning verse |
 | Sun, stopped | The traveling dove | A carousel of short videos: a dove flies through a blessing, one verse per slide |
 

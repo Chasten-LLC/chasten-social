@@ -38,6 +38,7 @@ so a re-run on the same day plans the same post.
 
 import base64
 import datetime as dt
+import glob
 import hashlib
 import json
 import os
@@ -78,7 +79,9 @@ POOLS = os.path.join(ROOT, "studio", "morning")
 STATE = os.path.join(ROOT, "studio", "state", "morning-pointer.json")
 SCENES = os.path.join(ROOT, "studio", "spin")        # the reel's moving scenes, 9:16
 RAW = "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/morning/{date}/{file}"
-WEEK = ["rest", "rest", "rest", "reel", "rest", "reel", "rest"]     # Monday first
+# Nothing is made in the cloud any more (Ric, 2026-12-23: stop "posting its stuff"; posts are made
+# with him in chat and queued with `approve`). `plan --format reel` still builds a verse reel here.
+WEEK = ["rest"] * 7     # Monday first
 NAMES = {"reveal": "Swipe to reveal", "follow": "Follow the line", "zoom": "Swipe to zoom in",
          "reel": "Stop on your verse", "flip": "Hold the dots: sunrise", "dove": "The traveling dove"}
 MODEL = os.environ.get("MORNING_MODEL", "gemini-3-pro-image")
@@ -166,6 +169,8 @@ def approve(work):
            "video_url": arg("--video"), "cover_url": arg("--cover"), "bytes": len(raw),
            "sha256": hashlib.sha256(raw).hexdigest(), "refs": refs, "caption": caption}
     missing = [k for k, v in rec.items() if not v]
+    if arg("--bg"):         # a verse reel: its background rests before it comes back
+        rec["background"] = arg("--bg")
     if missing or "\u2014" in caption:
         raise SystemExit("not queued: " + (", ".join(missing) + " missing" if missing else "an em dash in the caption"))
     dump(os.path.join(ROOT, "approved", f"{day}.json"), rec)
@@ -272,7 +277,8 @@ def choose(fmt, day, st, led):
         random.Random(date.toordinal()).shuffle(chosen)
         chosen = reel_landing(pool("reel.json")["verses"], chosen, day, led)
         scenes = sorted(f[:-4] for f in os.listdir(SCENES) if f.endswith(".mp4"))
-        recent = [x for x in st.get("bg", []) if x in scenes][-(len(scenes) - 1):]
+        queued = [r.get("background") for r in map(load, sorted(glob.glob(os.path.join(ROOT, "approved", "*.json"))))]
+        recent = [x for x in st.get("bg", []) + queued if x in scenes][-(len(scenes) - 1):]
         fresh = [x for x in scenes if x not in recent] or scenes
         bg = fresh[date.toordinal() % len(fresh)]
         p.update({"verses": chosen, "background": bg, "music": "spin-theme", "refs": [v["ref"] for v in chosen],

@@ -65,10 +65,11 @@ WORLD = os.path.join(ROOT, "studio", "world")
 STATE = os.path.join(ROOT, "studio", "state", "world-pointer.json")
 SHARE_STATE = os.path.join(ROOT, "studio", "state", "share-pointer.json")
 # Wednesday, Thursday and Sunday posted a share format (tools/share_run.py) until Ric stopped
-# them on 2026-12-23. Those days now rest unless a carousel is staged. To bring one back, move
-# its weekday from REST_DAYS to SHARE_DAYS, as {2: "thought", 3: "person", 6: "blessing"}.
+# them on 2026-12-23. Later that day he stopped the carousels the cloud draws too, so every day
+# rests unless a carousel he approved is staged. To bring one back, take its weekday out of
+# REST_DAYS (and for a share format add it to SHARE_DAYS: {2: "thought", 3: "person", 6: "blessing"}).
 SHARE_DAYS = {}
-REST_DAYS = {2, 3, 6}
+REST_DAYS = {0, 1, 2, 3, 4, 5, 6}
 MORNING = os.path.join(ROOT, "studio", "state", "pointer.json")  # the 7 AM post's state
 SETTINGS = os.path.join(ROOT, "studio", "config", "settings.json")
 RAW = "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/{date}/{n}.jpg"
