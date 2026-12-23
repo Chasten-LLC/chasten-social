@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-23",
+ "id": "job-19-25",
+ "ref": "Job 19:25",
+ "word": "גֹּאֵל",
+ "roman": "go’el",
+ "lang": "hebrew",
+ "sha256": "a74932252d018ab545d92e7c5fbd4e4bf53957c14b30034b20b8c07f55089af9",
+ "app": "e5cc1dd4",
+ "facts": {
+  "seconds": 14.02,
+  "bytes": 5906499,
+  "kbps": 3370,
+  "lufs": -22.6,
+  "peak": -5.5,
+  "voice_peak_lufs": -13.9,
+  "bed_lufs": -30.9
+ },
+ "fit": 0.98,
+ "fails": []
+}
