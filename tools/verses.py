@@ -209,6 +209,10 @@ def from_repo(root=ROOT):
         date = os.path.basename(os.path.dirname(path))
         if p and p.get("status") == "posted" and _iso(date):
             led.add(date, p.get("refs", []), day_only=True)
+    for path in glob.glob(os.path.join(root, "approved", "*.json")):  # a video Ric approved holds its own day
+        p = _load(path) or {}
+        if _iso(p.get("date") or ""):
+            led.add(p["date"], p.get("refs", []), day_only=True)
     for path in glob.glob(os.path.join(root, "world", "*", "staged.json")):
         p = _load(path) or {}
         date = os.path.basename(os.path.dirname(path))

@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
 """
-The 7 AM Instagram post: a different interactive format each day of the week.
+The 7 AM Instagram post.
 
-  Mon  reveal  Swipe to reveal: a candid photo of young women of faith, mosaic to sharp,
-               the verse revealed inside it (the photo is drawn each week)
+A video Ric approved for a date (approved/<date>.json, see `approve`) always goes first.
+Without one, the weekday decides:
+
+  Mon  rest    Nothing (was reveal: a candid photo, mosaic to sharp, the verse inside it)
   Tue  rest    Nothing (was follow: a question, four answers, a line from each to its verse)
-  Wed  zoom    Swipe to zoom in: "You're THIS close to..." and a verse between the fingertips
+  Wed  rest    Nothing (was zoom: "You're THIS close to..." and a verse between the fingertips)
   Thu  reel    Stop on your verse: 44 verses spin past, slow down and land on one that stays
   Fri  rest    Nothing (was flip: a sunrise flipbook that ends on a morning verse)
   Sat  reel    Stop on your verse again, with another scene, order and landing
   Sun  rest    Nothing (was dove: a video carousel through a blessing, one verse per slide)
 
-Ric stopped the maze, the sunrise and the dove on 2026-12-23. Their formats and pools
-stay, so --format still builds one, but no weekday plans them.
+Ric stopped the five carousels on 2026-12-23. Their formats and pools stay, so --format
+still builds one, but no weekday plans them.
 
 Every verse comes from the pools in studio/morning, which tools/check_morning.py
 proves word for word against the app's BSB before they are committed. Nothing
 here edits Scripture; it only sets it in type.
 
+    python3 tools/morning.py approve W --date D --video URL --cover URL --file PATH --title T
+                                       --caption-file PATH --refs "John 1:14" --approved-on D
     python3 tools/morning.py status  W --date D
     python3 tools/morning.py plan    W --date D [--format reveal|follow|zoom|reel|flip|dove]
     python3 tools/morning.py draw    W [--env-file PATH] [--redraw]   # Monday only: the photo
@@ -34,6 +38,7 @@ so a re-run on the same day plans the same post.
 
 import base64
 import datetime as dt
+import hashlib
 import json
 import os
 import random
@@ -73,7 +78,7 @@ POOLS = os.path.join(ROOT, "studio", "morning")
 STATE = os.path.join(ROOT, "studio", "state", "morning-pointer.json")
 SCENES = os.path.join(ROOT, "studio", "spin")        # the reel's moving scenes, 9:16
 RAW = "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/morning/{date}/{file}"
-WEEK = ["reveal", "rest", "zoom", "reel", "rest", "reel", "rest"]     # Monday first
+WEEK = ["rest", "rest", "rest", "reel", "rest", "reel", "rest"]     # Monday first
 NAMES = {"reveal": "Swipe to reveal", "follow": "Follow the line", "zoom": "Swipe to zoom in",
          "reel": "Stop on your verse", "flip": "Hold the dots: sunrise", "dove": "The traveling dove"}
 MODEL = os.environ.get("MORNING_MODEL", "gemini-3-pro-image")
@@ -129,16 +134,56 @@ def reel_landing(verses_, chosen, day, led):
     return rest + [land]
 
 
+# ---------------------------------------------------------------- approved
+def approved(day):
+    """The video Ric approved for this date, or None. Only a clear yes from him makes one."""
+    rec = load(os.path.join(ROOT, "approved", f"{day}.json"), {})
+    return rec if rec and rec.get("approved") is True and rec.get("date") == day else None
+
+
+def fingerprint(url):
+    """(HTTP status, bytes, sha256) of a public file, read the way Instagram will fetch it."""
+    h, n = hashlib.sha256(), 0
+    try:
+        with urllib.request.urlopen(url, timeout=120) as r:
+            for block in iter(lambda: r.read(1 << 20), b""):
+                h.update(block)
+                n += len(block)
+            return r.status, n, h.hexdigest()
+    except urllib.error.HTTPError as e:
+        return e.code, 0, ""
+
+
+def approve(work):
+    """Queue one finished video for one date. The file on this Mac is fingerprinted, so the
+    cloud can only ever post the exact video Ric watched."""
+    day, path = arg("--date"), arg("--file")
+    dt.date.fromisoformat(day)
+    raw = open(path, "rb").read()
+    caption = open(arg("--caption-file"), encoding="utf-8").read().strip()
+    refs = [r.strip() for r in arg("--refs", "").split(";") if r.strip()]
+    rec = {"date": day, "approved": True, "approvedOn": arg("--approved-on"), "title": arg("--title"),
+           "video_url": arg("--video"), "cover_url": arg("--cover"), "bytes": len(raw),
+           "sha256": hashlib.sha256(raw).hexdigest(), "refs": refs, "caption": caption}
+    missing = [k for k, v in rec.items() if not v]
+    if missing or "\u2014" in caption:
+        raise SystemExit("not queued: " + (", ".join(missing) + " missing" if missing else "an em dash in the caption"))
+    dump(os.path.join(ROOT, "approved", f"{day}.json"), rec)
+    print(f"queued {day}: {rec['title']}")
+
+
 # ------------------------------------------------------------------ status
 def status(work):
     """Only a post that went out counts: a failed run leaves a record too, and a rerun
     must build the day's post again (2026-10-11: the failed dove would have stopped one)."""
     day = arg("--date")
     rec = load(os.path.join(ROOT, "morning", day, "post.json"), {})
-    if WEEK[dt.date.fromisoformat(day).weekday()] == "rest":
-        print("rest: no 7 AM post on this weekday; stop here, post and commit nothing")
-    elif rec.get("status") == "posted":
+    if rec.get("status") == "posted":
         print("posted: today's 7 AM post already exists")
+    elif approved(day):
+        print(f"approved: post the video Ric approved for today, {approved(day)['title']}")
+    elif WEEK[dt.date.fromisoformat(day).weekday()] == "rest":
+        print("rest: no 7 AM post today; stop here, post and commit nothing")
     else:
         print("fresh: plan and build today's post" + (" (an earlier run failed; build it again)" if rec else ""))
 
@@ -147,6 +192,16 @@ def status(work):
 def plan(work):
     day = arg("--date")
     date = dt.date.fromisoformat(day)
+    video = None if arg("--format") else approved(day)
+    if video:
+        with open(os.path.join(work, "work", "caption.txt"), "w", encoding="utf-8") as f:
+            f.write(video["caption"] + "\n")
+        dump(os.path.join(work, "work", "plan.json"), {
+            "date": day, "format": "video", "name": "Approved video", "title": video["title"], "refs": video["refs"],
+            "bytes": video["bytes"], "sha256": video["sha256"],
+            "items": [{"kind": "reel", "file": video["video_url"], "cover": video["cover_url"]}]})
+        print(f"{day}: approved video, {video['title']}\nnext: python3 tools/morning.py media W --date {day}")
+        return
     fmt = arg("--format") or WEEK[date.weekday()]
     if fmt == "rest":
         raise SystemExit("rest: no 7 AM post on this weekday")
@@ -445,6 +500,15 @@ def caption_check(work):
 def media(work):
     p = load(os.path.join(work, "work", "plan.json"))
     day = arg("--date") or p["date"]
+    if p["format"] == "video":
+        it = p["items"][0]
+        code, size, sha = fingerprint(it["file"])
+        if (code, size, sha) != (200, p["bytes"], p["sha256"]):
+            raise SystemExit(f"NOT READY: the public video is not the one Ric approved (HTTP {code}, {size} bytes)")
+        if fingerprint(it["cover"])[0] != 200:
+            raise SystemExit("NOT READY: the cover is not public")
+        print(json.dumps({"type": "reel", "items": [{"kind": "reel", "url": it["file"], "cover": it["cover"]}]}, indent=1))
+        return
     out = {"type": "reel" if p["format"] == "reel" else ("video-carousel" if p["format"] == "dove" else "carousel"),
            "items": []}
     for it in p["items"]:
@@ -496,5 +560,5 @@ if __name__ == "__main__":
         raise SystemExit(__doc__)
     cmd, work = sys.argv[1], sys.argv[2]
     os.makedirs(os.path.join(work, "work"), exist_ok=True)
-    {"status": status, "plan": plan, "draw": draw, "render": render, "frames": frames,
+    {"approve": approve, "status": status, "plan": plan, "draw": draw, "render": render, "frames": frames,
      "caption-check": caption_check, "media": media, "package": package}[cmd](work)

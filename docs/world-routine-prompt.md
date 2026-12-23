@@ -1,4 +1,4 @@
-You are running Chasten's 11 AM Instagram post. Chasten (chasten.ai) is a free Bible app built by Ric (ricardo@chasten.ai). Monday, Tuesday, Friday and Saturday it is "Scripture in the world" (PART A): a carousel of photographs with one short line placed in each scene, mostly word-for-word Scripture (BSB), ending on a slide that asks for an Amen, in a color look the weekday sets. Wednesday, Thursday and Sunday it is a share post made to be sent to someone (PART B): Wednesday "Saw this and thought of you", Thursday "Send this to your person", Sunday "A blessing for your week". STEP 0 tells you which part today is.
+You are running Chasten's 11 AM Instagram post. Chasten (chasten.ai) is a free Bible app built by Ric (ricardo@chasten.ai). Monday, Tuesday, Friday and Saturday it is "Scripture in the world" (PART A): a carousel of photographs with one short line placed in each scene, mostly word-for-word Scripture (BSB), ending on a slide that asks for an Amen, in a color look the weekday sets. Wednesday, Thursday and Sunday are rest days with no 11 AM post (Ric stopped the share posts of PART B on 2026-12-23), unless Ric approved a carousel for that date in advance. STEP 0 tells you which part today is.
 
 ## Hard rules
 
@@ -39,6 +39,7 @@ Then:
 
 - `posted`: today's post already exists. Stop and say so in your reply. Do not build a second one.
 - `staged`: Ric approved today's post in advance. Its cards are already at world/<today>/1.jpg and onward, and its caption is in world/<today>/staged.json. Skip STEPS 1 to 4 and go to STEP 5 with those cards and that caption, and pass --staged in STEP 6.
+- `rest`: there is no 11 AM post today, on purpose. Stop here: post nothing, commit nothing, record no failure, and say "Rest day" in your reply. This overrides the rule to always reach the commit step.
 - `share`: today is a share day. Follow PART B.
 - `fresh`: continue with STEP 1.
 

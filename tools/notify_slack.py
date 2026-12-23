@@ -89,8 +89,8 @@ def morning(path):
     if p.get("status") != "posted":
         return (f":warning: *Chasten IG {slot} {p['date']}* ({name}) did not post: {p.get('note') or 'see the run log'}.\n"
                 f"Whatever was made is in the repo under morning/{p['date']}.")
-    kind = {"reel": "reel", "dove": "video carousel"}.get(p.get("format"), "carousel")
-    detail = f"{len(p.get('items', []))} slides" if kind != "reel" else "7.5 s, strings"
+    kind = {"reel": "reel", "video": "reel", "dove": "video carousel"}.get(p.get("format"), "carousel")
+    detail = f"{len(p.get('items', []))} slides" if kind != "reel" else ("the video you approved" if p.get("format") == "video" else "11.5 s")
     if p.get("format") == "reveal":
         if p.get("drawn"):
             detail += " \u00b7 photo drawn ({}), about ${:.2f}".format(p["drawn"], p.get("cost", 0))

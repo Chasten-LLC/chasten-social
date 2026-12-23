@@ -79,6 +79,8 @@ def main():
             for k in q.get("turns", []):
                 t[k] = t.get(k, 0) + 1
             pm_name = f"11 AM {kind}"
+        elif wd in world_run.REST_DAYS:
+            pm_refs, pm_name = [], "11 AM rest"
         else:
             theme, pairs = world_run.pick(day, lines, scenes, wst, led)
             content = [(line, scene) for line, scene in pairs if line["kind"] != "cta"]
@@ -108,7 +110,7 @@ def main():
         for refs in ([] if reel else [am_refs]) + [pm_refs]:
             for k in verses.all_keys(refs):
                 seen[k].append(day)
-        posts += 2
+        posts += bool(am_refs) + bool(pm_refs)
 
     gaps, settled = [], []  # settled: returns after the first two weeks, once the old pace has passed
     for k, days in seen.items():

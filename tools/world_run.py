@@ -64,8 +64,11 @@ ROOT = os.path.dirname(HERE)
 WORLD = os.path.join(ROOT, "studio", "world")
 STATE = os.path.join(ROOT, "studio", "state", "world-pointer.json")
 SHARE_STATE = os.path.join(ROOT, "studio", "state", "share-pointer.json")
-# Wednesday, Thursday and Sunday post a share format instead (tools/share_run.py).
-SHARE_DAYS = {2: "thought", 3: "person", 6: "blessing"}
+# Wednesday, Thursday and Sunday posted a share format (tools/share_run.py) until Ric stopped
+# them on 2026-12-23. Those days now rest unless a carousel is staged. To bring one back, move
+# its weekday from REST_DAYS to SHARE_DAYS, as {2: "thought", 3: "person", 6: "blessing"}.
+SHARE_DAYS = {}
+REST_DAYS = {2, 3, 6}
 MORNING = os.path.join(ROOT, "studio", "state", "pointer.json")  # the 7 AM post's state
 SETTINGS = os.path.join(ROOT, "studio", "config", "settings.json")
 RAW = "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/world/{date}/{n}.jpg"
@@ -571,11 +574,14 @@ def status(work):
     state = load(STATE, {})
     staged = os.path.join(ROOT, "world", date, "staged.json")
     import datetime as _dt
-    share_kind = SHARE_DAYS.get(_dt.date.fromisoformat(date).weekday())
+    weekday = _dt.date.fromisoformat(date).weekday()
+    share_kind = SHARE_DAYS.get(weekday)
     if state.get("lastPostDate") == date or load(SHARE_STATE, {}).get("lastPostId") == date:
         print("posted: today's 11 AM post already exists")
     elif os.path.exists(staged):
         print(f"staged: {len(load(staged)['slides'])} approved cards in world/{date}")
+    elif weekday in REST_DAYS:
+        print("rest: no 11 AM post today; stop here, post and commit nothing")
     elif share_kind:
         print(f"share: today is a share day ({share_kind}); build it with tools/share_run.py")
     else:

@@ -93,19 +93,33 @@ Cron is UTC and does not follow daylight saving, so `0 12 * * *` is 7:00am
 Central only during daylight time. It needs to move to `0 13 * * *` when Central
 returns to standard time on 2026-11-01.
 
-## The 7 AM post: a format a day
+## The week (Ric, 2026-12-23)
+
+| When | Post |
+|---|---|
+| 7 AM, any day | The video Ric approved for that date, when there is one |
+| 7 AM, Thu and Sat | Stop on your verse, made by the cloud |
+| 11 AM, Mon, Tue, Fri, Sat | Scripture in the world |
+| Everything else | Rest |
+
+**Approved videos.** Finished videos are made on the Mac and pushed to the `reel-media` branch.
+Once Ric says yes to a video and its day, `python3 tools/morning.py approve W --date D ...` writes
+`approved/<date>.json` with the caption, the public URLs and the file's fingerprint. That morning
+the 7 AM task posts it, and refuses anything but the exact file he watched. No record, no post.
+
+## The 7 AM post
 
 `tools/morning.py` plans, draws (Mondays), renders, checks and records the post;
 `docs/routine-prompt.md` holds the live routine's instructions: the cloud task reads
 that file from main on every run, so an edit pushed to main is live the next morning.
-Ric stopped the Tuesday, Friday and Sunday formats on 2026-12-23; `WEEK` in
-`tools/morning.py` has them as `rest`, and the code and pools stay.
+Ric stopped the five carousels on 2026-12-23; `WEEK` in `tools/morning.py` has those days as
+`rest`, and the code and pools stay.
 
 | Day | Format | What it is |
 |---|---|---|
-| Mon | Swipe to reveal | A candid photo of young women of faith, mosaic to sharp, the verse revealed inside it. The photo is drawn by gemini-3-pro-image each week (about $0.13), unless Ric approved one in advance in `studio/morning/staged/<date>-<moment>.jpg` |
+| Mon, stopped | Swipe to reveal | A candid photo of young women of faith, mosaic to sharp, the verse revealed inside it. The photo is drawn by gemini-3-pro-image each week (about $0.13), unless Ric approved one in advance in `studio/morning/staged/<date>-<moment>.jpg` |
 | Tue, stopped | Follow the line | A question, four answers, four colored lines that tangle across slides to four verses |
-| Wed | Swipe to zoom in | "You're THIS close to..." and a verse between the fingertips of a halftone hand |
+| Wed, stopped | Swipe to zoom in | "You're THIS close to..." and a verse between the fingertips of a halftone hand |
 | Thu, Sat | Stop on your verse | An 11.5 second reel: 44 verses spin past over a slow moving scene with a wheel's tick, slow down and land on one that stays. Holding the screen stops on another |
 | Fri, stopped | Hold the dots: sunrise | A ten-frame flipbook of a drawn sunrise that ends on a morning verse |
 | Sun, stopped | The traveling dove | A carousel of short videos: a dove flies through a blessing, one verse per slide |
@@ -149,7 +163,7 @@ Since 2026-10-08 the weekday decides two things:
 
 - **Looks** are `LOOKS` and `WEEK_LOOKS` in `tools/world_run.py`: the look sets both
   the drawing's style and the finish (`grade`). Black and white stays one day a week.
-- **Share days** run `tools/share_run.py` (`world_run.py status` prints `share`). Each
+- **Share days are stopped** (Ric, 2026-12-23): `REST_DAYS` in `tools/world_run.py`. They ran `tools/share_run.py` (`world_run.py status` prints `share`). Each
   is one or two drawn photos with a line set in real type, then the verse on the
   app's dark card and a call to send it. Pools, prompts and caption rules live in
   `studio/share/`; every verse is checked by `tools/check_morning.py`. On Thursday the
@@ -226,6 +240,9 @@ small set of our own lines. Back-to-back reels still share about 25 of their 45
 verses: the reel pool (66) is the one to grow next.
 
 ## The word reel: the app's Hebrew or Greek word of the day
+
+**Stopped 2026-12-23:** its cloud task is off. New word reels are made on the Mac and go out as
+approved videos. What follows describes the old one.
 
 A third daily post, at 7 AM Central beside the 7 AM post (Ric, 2026-11-10): a 14 second
 reel of the app's own Verse of the Day with the Hebrew or Greek word behind one of its
