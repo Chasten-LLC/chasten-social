@@ -73,7 +73,7 @@ It lists a few stills. Read each one once. Check:
 
 - every word of each verse and reference you can see reads exactly as in plan.json, with nothing clipped, cut off or overlapping;
 - Monday: the verse touches no face and no hair;
-- reel days: the cover says "Stop on your verse" and each frame shows one whole verse in the paper card;
+- reel days: the cover says "Stop on your verse", each frame shows one whole verse large over the moving scene, and the last frame shows the last verse in plan.json under "Or keep this one";
 - Sunday: the dove never covers any words.
 
 Monday only: if the verse touches a face, render again once with the band moved 0.04 into the open space (`--text-at`, the current value is `textAt` in plan.json: add 0.04 for layout "bottom", subtract 0.04 for "top" or "left"), then run frames and check again. If any check still fails, set status "failed" with the reason and go to STEP 8.
@@ -111,7 +111,7 @@ Every Composio call must come back within 60 seconds or it times out, so never a
   2. `INSTAGRAM_GET_POST_STATUS` with each id as `creation_id`. While any says IN_PROGRESS, wait 20 seconds and check again, up to 15 times. If any says ERROR, set status "failed" with the reason and continue to STEP 7b.
   3. When all say FINISHED: `INSTAGRAM_CREATE_CAROUSEL_CONTAINER` with `ig_user_id`, `children` set to the ids in slide order, and `caption` set to caption.txt.
   4. `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` with that new id as `creation_id` and `max_wait_seconds` 30.
-- `reel`: `INSTAGRAM_POST_IG_USER_MEDIA` with `ig_user_id`, `media_type` "REELS", `video_url` (the item's url), `cover_url` (the item's cover), `caption`, and `share_to_feed` true. Check it with `INSTAGRAM_GET_POST_STATUS` the same way until FINISHED, then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` with `max_wait_seconds` 30.
+- `reel`: `INSTAGRAM_POST_IG_USER_MEDIA` with `ig_user_id`, `media_type` "REELS", `video_url` (the item's url), `cover_url` (the item's cover), `caption`, `share_to_feed` true and `is_ai_generated` true (its scene is AI footage). Check it with `INSTAGRAM_GET_POST_STATUS` the same way until FINISHED, then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` with `max_wait_seconds` 30.
 
 Keep the published media id, then `INSTAGRAM_GET_IG_MEDIA` with that id and `fields` "id,permalink" for the permalink.
 
@@ -122,7 +122,7 @@ If a create or status call fails or times out, retry that one call once. If a pu
 Post the same media and caption to Facebook whenever the media URLs answered 200 in STEP 6, whether or not Instagram succeeded. If they did not, skip Facebook and record it as skipped with the note "media was not public". Post only to the Chasten Bible App Facebook Page, `page_id` 1260378077162903, and never to any other Page: the same Facebook login manages Pages that are not Chasten's. Pass `account` "chasten" on every Facebook call. Never retry a Facebook call that failed or timed out, because a retry could post twice; record it as failed with a one line reason instead. Facebook never changes the Instagram status, and Instagram never waits on Facebook.
 
 - `carousel`: `FACEBOOK_CREATE_MULTI_PHOTO_POST` with `page_id`, `photo_urls` set to every URL in slide order, and `message` set to caption.txt. Then `FACEBOOK_GET_POST` with the returned post id and `fields` "id,permalink_url" for the permalink.
-- `reel`: `FACEBOOK_PUBLISH_PAGE_REEL` with `page_id`, `file_url` (the item's url), `description` set to caption.txt, and `video_state` "PUBLISHED". Its permalink is https://www.facebook.com/reel/<video_id>.
+- `reel`: `FACEBOOK_PUBLISH_PAGE_REEL` with `page_id`, `file_url` (the item's url), `description` set to caption.txt, `video_state` "PUBLISHED" and `is_ai_generated` true. Its permalink is https://www.facebook.com/reel/<video_id>.
 - `video-carousel` (Sunday): Facebook has no carousel of videos. Skip it and record it as skipped with the note "Facebook has no video carousel".
 
 ## STEP 8. Commit the state

@@ -106,7 +106,7 @@ Ric stopped the Tuesday, Friday and Sunday formats on 2026-12-23; `WEEK` in
 | Mon | Swipe to reveal | A candid photo of young women of faith, mosaic to sharp, the verse revealed inside it. The photo is drawn by gemini-3-pro-image each week (about $0.13), unless Ric approved one in advance in `studio/morning/staged/<date>-<moment>.jpg` |
 | Tue, stopped | Follow the line | A question, four answers, four colored lines that tangle across slides to four verses |
 | Wed | Swipe to zoom in | "You're THIS close to..." and a verse between the fingertips of a halftone hand |
-| Thu, Sat | Stop on your verse | A 7.5 second reel: 45 verses flash in a paper card over a photo; hold the screen to stop on one. Strings music made with ElevenLabs (Starter plan: commercial use online, no attribution) |
+| Thu, Sat | Stop on your verse | An 11.5 second reel: 44 verses spin past over a slow moving scene with a wheel's tick, slow down and land on one that stays. Holding the screen stops on another |
 | Fri, stopped | Hold the dots: sunrise | A ten-frame flipbook of a drawn sunrise that ends on a morning verse |
 | Sun, stopped | The traveling dove | A carousel of short videos: a dove flies through a blessing, one verse per slide |
 
@@ -115,8 +115,9 @@ The formats are in `tools/formats/`, drawn in code with the app's colors and fon
 icons (ISC). Everything they say comes from the pools in `studio/morning/`. After
 editing a pool, run `python3 tools/check_morning.py`: it proves every verse word for
 word against the app's BSB (`../chasten-bible-app/assets/bible/bible.db`) and
-enforces each format's limits. The reel photos are 9:16 cuts of the app's Verse of
-the Day photos in `studio/bg-tall/`; the music is `studio/audio/strings.mp3`.
+enforces each format's limits. The reel's scenes are AI footage from Google Flow in
+`studio/spin/` (11.7 s, 1080 x 1920, 30 fps; add one and it joins the turn); its music, tick and
+chime are the `spin-*` files in `studio/audio/`, made with ElevenLabs.
 Instagram accepts videos straight from raw.githubusercontent URLs (tested
 2026-10-08), so reels and video carousels use the same hosting as images.
 

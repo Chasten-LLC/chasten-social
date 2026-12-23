@@ -1,11 +1,12 @@
 """
-"Stop on your verse": a 1080 x 1920 reel. One of the app's photos drifts in
-slowly; a line at the top says to hold the screen; inside a paper card the
-verse changes every few frames, too fast to read, so whoever holds the screen
-stops on one. Only the words in the card change, never the whole frame, so the
-reel does not strobe. Every verse is a whole BSB verse set in real type.
+"Stop on your verse": a 1080 x 1920 reel of 11.5 seconds (Ric, 2026-12-23: the old one,
+45 verses flickering in a paper card over flowers, went nowhere). Verses spin past over a
+slow moving scene with a wheel's tick, slow down, and land on one that stays. Whoever holds
+the screen stops on their own; whoever does not still gets a verse. Only the words change,
+always in hard cuts, so any frame somebody stops on is one whole, clean BSB verse.
 
-    render(out_mp4, verses, photo_path, music_path)
+    render(out_mp4, verses, scene_path)     # verses: [(text, ref)]; the last one is the landing
+    cover(out_jpg, scene_path)
 """
 
 import os
@@ -13,15 +14,18 @@ import shutil
 import subprocess
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 from . import common as c
 
 FPS = 30
-HOLD = 5                      # frames each verse stays up (six a second)
-PUSH = 0.07                   # how far the photo drifts in over the reel
-CARD = (90, 600, 990, 1200)
-CARD_R = 44
+LAND = 7.5                    # the wheel stops here, on a downbeat of the theme
+SECONDS = 11.5
+RATE = 7                      # verses a second while it spins
+SLOWING = (.62, .46, .35, .27, .22, .18, .16)      # the last gaps, landing first
+LAND_MAX = 95                 # characters: a verse read in the four seconds it stays
+AUDIO = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "studio", "audio")
+SR = 48000
 
 
 def ffmpeg_bin():
@@ -37,139 +41,203 @@ def ffmpeg_bin():
     return imageio_ffmpeg.get_ffmpeg_exe()
 
 
-def tall_crop(photo_path, focus_x=0.5, w=c.RW, h=c.RH, margin=PUSH):
-    """A 9:16 slice of a landscape photo, a little larger than the frame so the
-    drift never runs out of picture."""
-    im = Image.open(photo_path).convert("RGB")
-    sw, sh = im.size
-    cw = int(round(sh * w / h))
-    x0 = int(round(min(max(focus_x * sw - cw / 2, 0), sw - cw)))
-    im = im.crop((x0, 0, x0 + cw, sh))
-    big = (int(w * (1 + margin)), int(h * (1 + margin)))
-    return im.resize(big, Image.LANCZOS)
+def changes():
+    """The second each verse appears, on whole frames. The last is the landing."""
+    t, at = LAND, [LAND]
+    for g in SLOWING:
+        t -= g
+        at.append(t)
+    while t > 0:
+        t -= 1 / RATE
+        at.append(max(t, 0.0))
+    return sorted({round(x * FPS) / FPS for x in at})
 
 
-def _card_layer(verse, ref):
-    x0, y0, x1, y1 = CARD
-    cw, ch = x1 - x0, y1 - y0
-    layer = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    size, lines = c.fit(verse, "serif-md", cw - 150, ch - 210, 62, 36, leading=1.32)
-    f = c.font("serif-md", size)
-    pitch = size * 1.32
-    block = len(lines) * pitch + 70
-    top = (ch - block) / 2
-    bottom = c.text_block(d, lines, f, cw / 2, top, pitch, c.INK)
-    c.draw_tracked(d, (cw / 2, bottom + 60), ref.upper(), c.font("sans-sb", 29), c.GOLD, 3.0, anchor="ms")
-    return layer
+def spinning():
+    """How many verses pass before the one it lands on."""
+    return len(changes()) - 1
 
 
-def _static_overlay(hook, note):
+def _wrap(d, text, f, width):
+    """Even lines: the narrowest measure that needs no more lines than the widest does."""
+    def lines_at(w):
+        out, cur = [], ""
+        for word in text.split():
+            if d.textlength((cur + " " + word).strip(), font=f) > w and cur:
+                out.append(cur)
+                cur = word
+            else:
+                cur = (cur + " " + word).strip()
+        return out + [cur]
+    best = lines_at(width)
+    for w in range(int(width), int(width * 0.45), -12):
+        got = lines_at(w)
+        if len(got) > len(best) or max(d.textlength(x, font=f) for x in got) > width:
+            break
+        best = got
+    return best
+
+
+def _glow(layer, blur, gain, dark):
+    """The words over a soft dark halo of themselves, so they read on any scene."""
+    a = layer.getchannel("A").filter(ImageFilter.GaussianBlur(blur)).point(lambda q: int(min(255, q * gain) * dark))
+    under = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    under.putalpha(a)
+    under.alpha_composite(layer)
+    return under
+
+
+def verse_layer(text, ref):
     im = Image.new("RGBA", (c.RW, c.RH), (0, 0, 0, 0))
-    # the card's paper and shadow never change; only its words do
-    im.alpha_composite(c.drop_shadow((c.RW, c.RH), CARD, CARD_R, blur=34, alpha=0.35, offset=(0, 18)))
-    x0, y0, x1, y1 = CARD
-    paper = c.paper((x1 - x0, y1 - y0), seed=3, vignette=0.0)
-    im.paste(paper, (x0, y0), c.rounded_mask(paper.size, CARD_R))
+    d = ImageDraw.Draw(im)
+    for size in range(92, 45, -2):
+        f = c.font("serif-b", size)
+        lines = _wrap(d, text, f, 890)
+        if len(lines) * size * 1.26 < 720 and max(d.textlength(x, font=f) for x in lines) <= 890:
+            break
+    else:
+        raise SystemExit(f"{ref} does not fit the reel")
+    tall = len(lines) * size * 1.26
+    y = 930 - tall / 2
+    for i, line in enumerate(lines):
+        d.text((c.RW / 2, y + i * size * 1.26), line, font=f, fill=(255, 251, 242, 255), anchor="ma")
+    d.text((c.RW / 2, y + tall + 34), ref, font=c.font("sans-b", 44), fill=(244, 196, 104, 255), anchor="ma")
+    return _glow(im, 22, 1.5, 0.7)
+
+
+def _head(lines):
+    im = Image.new("RGBA", (c.RW, c.RH), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i, line in enumerate(lines):
+        d.text((c.RW / 2, 318 + i * 78), line, font=c.font("sans-b", 62), fill=(255, 255, 255, 255), anchor="ma")
+    return _glow(im, 18, 1.6, 0.7)
+
+
+def _faded(im, a):
+    if a >= 1:
+        return im
+    x = im.copy()
+    x.putalpha(im.getchannel("A").point(lambda q: int(q * max(0.0, a))))
+    return x
+
+
+def _veil():
+    ys = np.linspace(0, 1, c.RH)
+    return (0.24 + 0.30 * np.clip(1 - np.abs(ys - 0.485) / 0.42, 0, 1) ** 0.6)[:, None, None]
+
+
+def _scene(path, n):
+    """n frames of the scene, darkened for the words."""
+    p = subprocess.Popen([ffmpeg_bin(), "-v", "error", "-nostdin", "-i", path, "-vf", f"fps={FPS},scale={c.RW}:{c.RH}",
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-frames:v", str(n), "-"], stdout=subprocess.PIPE)
+    size, last, short = c.RW * c.RH * 3, None, 0
+    for _ in range(n):
+        b = p.stdout.read(size)
+        if len(b) == size:
+            last = np.frombuffer(b, np.uint8).reshape(c.RH, c.RW, 3)
+        else:
+            short += 1
+            if last is None or short > 6:
+                p.kill()
+                raise SystemExit(f"{path} is too short for the reel")
+        yield last
+    p.stdout.close()
+    p.wait()
+
+
+def render(out_mp4, verses, scene_path):
+    at = changes()
+    if len(verses) != len(at):
+        raise SystemExit(f"the reel needs {len(at)} verses, not {len(verses)}")
+    layers = [verse_layer(t, r) for t, r in verses]
+    hook, keep = _head(["Hold the screen", "to stop on a verse"]), _head(["Or keep this one"])
+    wm = c.wordmark("white", 250, 1.0)
+    veil, n = _veil(), round(SECONDS * FPS)
+    os.makedirs(os.path.dirname(os.path.abspath(out_mp4)), exist_ok=True)
+    silent = out_mp4 + ".video.mp4"
+    enc = subprocess.Popen([ffmpeg_bin(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                            "-s", f"{c.RW}x{c.RH}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium",
+                            "-crf", "19", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
+                            "-color_trc", "bt709", silent], stdin=subprocess.PIPE)
+    k = 0
+    for i, frame in enumerate(_scene(scene_path, n)):
+        t = i / FPS
+        while k + 1 < len(at) and at[k + 1] <= t + 1e-6:
+            k += 1
+        lift = min(1.0, max(0.0, (t - LAND) / 0.5))
+        arr = frame.astype(np.float32) * (1 - veil) * (1 + 0.12 * lift)
+        im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+        im.alpha_composite(layers[k])
+        if t < LAND:
+            im.alpha_composite(_faded(hook, (LAND - t) / 0.25))
+        elif t >= LAND + 0.35:
+            a = (t - LAND - 0.35) / 0.4
+            im.alpha_composite(_faded(keep, a))
+            im.alpha_composite(_faded(wm, a), ((c.RW - wm.width) // 2, 1430))
+        enc.stdin.write(im.convert("RGB").tobytes())
+    enc.stdin.close()
+    if enc.wait() != 0:
+        raise SystemExit("ffmpeg failed while encoding the reel")
+    add_sound(silent, out_mp4, at)
+    os.remove(silent)
+    return out_mp4
+
+
+# ------------------------------------------------------------------ sound
+def _read(name):
+    raw = subprocess.run([ffmpeg_bin(), "-v", "error", "-nostdin", "-i", os.path.join(AUDIO, name), "-ac", "2",
+                          "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+
+
+def _crisp(name):
+    """One short tick, from its attack on."""
+    x = _read(name)
+    a = np.abs(x).max(1)
+    s = max(0, int(np.argmax(a > a.max() * 0.2)) - 60)
+    x = x[s:s + int(0.16 * SR)]
+    return x * np.linspace(1, 0, len(x))[:, None] / a.max()
+
+
+def add_sound(silent, out_mp4, at):
+    """The theme dips as the wheel slows so the ticks are heard, then comes back on the
+    landing with a chime. A tick for every verse. Evened out to -14 LUFS."""
+    mix = np.zeros((int(SECONDS * SR) + 1, 2), np.float32)
+
+    def add(x, t, gain):
+        s = int(t * SR)
+        n = min(len(x), len(mix) - s)
+        mix[s:s + n] += x[:n] * gain
+
+    m = _read("spin-theme.mp3")
+    when = np.arange(len(m)) / SR
+    env = np.interp(when, [0, LAND - 2.6, LAND - 1.2, LAND - 0.05, LAND + 0.05, 99], [1, 1, 0.42, 0.30, 1, 1])
+    add(m * env[:, None].astype(np.float32), 0, 0.55)
+    tick, flick = _crisp("spin-tick.mp3"), _crisp("spin-flick.mp3")
+    for t in at[:-1]:
+        slow = max(0.0, min(1.0, (t - (LAND - 2.4)) / 2.2))
+        add(tick, t, 0.30 + 0.45 * slow)
+        add(flick, t, 0.10 + 0.18 * slow)
+    chime = _read("spin-land.mp3")
+    add(chime / np.abs(chime).max(), LAND, 0.42)
+    n = int(0.7 * SR)
+    mix[-n:] *= np.linspace(1, 0, n)[:, None] ** 1.5
+    subprocess.run([ffmpeg_bin(), "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-",
+                    "-i", silent, "-map", "1:v", "-map", "0:a", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR),
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-use_editlist", "0", "-movflags", "+faststart",
+                    "-shortest", out_mp4], input=mix.astype(np.float32).tobytes(), check=True)
+    return out_mp4
+
+
+def cover(out_jpg, scene_path):
+    """The reel's cover for the grid: the scene, and the name of the game."""
+    *_, frame = _scene(scene_path, FPS * 5)
+    arr = frame.astype(np.float32) * (1 - _veil())
+    im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
     text = Image.new("RGBA", (c.RW, c.RH), (0, 0, 0, 0))
     d = ImageDraw.Draw(text)
-    hf = c.font("serif-b", 78)
-    for i, line in enumerate(hook):
-        d.text((c.RW / 2, 352 + i * 94), line, font=hf, fill=(255, 255, 255, 255), anchor="ms")
-    d.text((c.RW / 2, 1290), note, font=c.font("hand-b", 58), fill=(255, 236, 200, 255), anchor="ms")
-    im.alpha_composite(c.shadow_layer(text, 18, 0.75))
-    im.alpha_composite(text)
-    wm = c.wordmark("white", 190, 0.75)
-    im.alpha_composite(wm, ((c.RW - wm.width) // 2, 1380))
-    return im
-
-
-def render(out_mp4, verses, photo_path, music_path=None, focus_x=0.5, music_start=0.0,
-           hook=("Hold the screen to", "stop on a verse"), note="every one of these is true"):
-    """verses: [(text, ref)] in the order they flash. Returns the mp4 path."""
-    silent = out_mp4 + ".video.mp4"
-    seconds = encode_video(silent, verses, photo_path, focus_x, hook, note)
-    if music_path:
-        add_music(silent, music_path, out_mp4, seconds, music_start)
-        os.remove(silent)
-    else:
-        os.replace(silent, out_mp4)
-    return out_mp4
-
-
-def encode_video(silent, verses, photo_path, focus_x=0.5,
-                 hook=("Hold the screen to", "stop on a verse"), note="every one of these is true"):
-    """The picture alone. Returns its length in seconds."""
-    bg = tall_crop(photo_path, focus_x)
-    ys = np.linspace(0, 1, c.RH)[:, None, None]
-    veil = 0.22 + 0.30 * np.clip(1 - ys / 0.32, 0, 1) + 0.25 * np.clip((ys - 0.62) / 0.38, 0, 1)
-    static = _static_overlay(hook, note)
-    cards = [_card_layer(t, r) for t, r in verses]
-    x0, y0 = CARD[0], CARD[1]
-    n = len(verses) * HOLD
-    os.makedirs(os.path.dirname(os.path.abspath(silent)), exist_ok=True)
-    proc = subprocess.Popen([ffmpeg_bin(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                             "-s", f"{c.RW}x{c.RH}", "-r", str(FPS), "-i", "-",
-                             "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
-                             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                             "-movflags", "+faststart", silent], stdin=subprocess.PIPE)
-    bw, bh = bg.size
-    for i in range(n):
-        s = 1 + PUSH * (1 - i / max(1, n - 1))          # drift in: start wide, end close
-        cw, ch = min(c.RW * s, bw), min(c.RH * s, bh)
-        left, top = max(0.0, (bw - cw) / 2), max(0.0, (bh - ch) * 0.45)
-        frame = bg.resize((c.RW, c.RH), Image.BICUBIC, box=(left, top, left + cw, top + ch))
-        arr = np.asarray(frame, dtype=np.float32) * (1 - veil) + 8 * veil
-        frame = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
-        frame.alpha_composite(static)
-        frame.alpha_composite(cards[i // HOLD], (x0, y0))
-        proc.stdin.write(frame.convert("RGB").tobytes())
-    proc.stdin.close()
-    if proc.wait() != 0:
-        raise SystemExit("ffmpeg failed while encoding the reel")
-    return n / FPS
-
-
-def add_music(silent, music_path, out_mp4, seconds, start=0.0, fade=0.35):
-    """Lay a stretch of the track under the picture, evened out to -16 LUFS,
-    with a short fade at each end so the loop back to the start is soft."""
-    subprocess.run([ffmpeg_bin(), "-y", "-loglevel", "error", "-i", silent, "-i", music_path,
-                    "-filter_complex", f"[1:a]atrim={start:.3f}:{start + seconds:.3f},asetpts=PTS-STARTPTS,"
-                    f"loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.12,afade=t=out:st={seconds - fade:.3f}:d={fade},"
-                    "aformat=sample_rates=48000:channel_layouts=stereo[a]",
-                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-                    "-shortest", "-movflags", "+faststart", out_mp4], check=True)
-    return out_mp4
-
-
-def still(out_jpg, verse, ref, photo_path, focus_x=0.5, hook=("Hold the screen to", "stop on a verse"),
-          note="every one of these is true"):
-    """One frame, for previews and the reel's cover."""
-    bg = tall_crop(photo_path, focus_x).resize((c.RW, c.RH), Image.LANCZOS)
-    ys = np.linspace(0, 1, c.RH)[:, None, None]
-    veil = 0.22 + 0.30 * np.clip(1 - ys / 0.32, 0, 1) + 0.25 * np.clip((ys - 0.62) / 0.38, 0, 1)
-    arr = np.asarray(bg, dtype=np.float32) * (1 - veil) + 8 * veil
-    frame = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
-    frame.alpha_composite(_static_overlay(hook, note))
-    frame.alpha_composite(_card_layer(verse, ref), (CARD[0], CARD[1]))
-    return c.save(frame, out_jpg)
-
-
-def cover(out_jpg, photo_path, focus_x=0.5, hook=("Hold the screen to", "stop on a verse"),
-          note="every one of these is true"):
-    """The reel's cover for the grid: the same frame, its card naming the game."""
-    bg = tall_crop(photo_path, focus_x).resize((c.RW, c.RH), Image.LANCZOS)
-    ys = np.linspace(0, 1, c.RH)[:, None, None]
-    veil = 0.22 + 0.30 * np.clip(1 - ys / 0.32, 0, 1) + 0.25 * np.clip((ys - 0.62) / 0.38, 0, 1)
-    arr = np.asarray(bg, dtype=np.float32) * (1 - veil) + 8 * veil
-    frame = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
-    frame.alpha_composite(_static_overlay(hook, note))
-    x0, y0, x1, y1 = CARD
-    card = Image.new("RGBA", (x1 - x0, y1 - y0), (0, 0, 0, 0))
-    d = ImageDraw.Draw(card)
-    f = c.font("serif-b", 92)
-    d.text((card.width / 2, card.height / 2 - 40), "Stop on", font=f, fill=c.INK, anchor="ms")
-    d.text((card.width / 2, card.height / 2 + 66), "your verse", font=f, fill=c.INK, anchor="ms")
-    d.text((card.width / 2, card.height / 2 + 158), "hold the screen to try", font=c.font("hand-b", 54), fill=c.GOLD, anchor="ms")
-    frame.alpha_composite(card, (x0, y0))
-    return c.save(frame, out_jpg)
+    for i, line in enumerate(("Stop on", "your verse")):
+        d.text((c.RW / 2, 770 + i * 158), line, font=c.font("serif-b", 138), fill=(255, 251, 242, 255), anchor="ma")
+    d.text((c.RW / 2, 1130), "hold the screen to try", font=c.font("sans-b", 48), fill=(244, 196, 104, 255), anchor="ma")
+    im.alpha_composite(_glow(text, 26, 1.5, 0.75))
+    return c.save(im, out_jpg)

@@ -6,9 +6,9 @@ The 7 AM Instagram post: a different interactive format each day of the week.
                the verse revealed inside it (the photo is drawn each week)
   Tue  rest    Nothing (was follow: a question, four answers, a line from each to its verse)
   Wed  zoom    Swipe to zoom in: "You're THIS close to..." and a verse between the fingertips
-  Thu  reel    Stop on your verse: 45 verses flash in a 7.5 second reel; hold to stop on one
+  Thu  reel    Stop on your verse: 44 verses spin past, slow down and land on one that stays
   Fri  rest    Nothing (was flip: a sunrise flipbook that ends on a morning verse)
-  Sat  reel    Stop on your verse again, with another photo and order
+  Sat  reel    Stop on your verse again, with another scene, order and landing
   Sun  rest    Nothing (was dove: a video carousel through a blessing, one verse per slide)
 
 Ric stopped the maze, the sunrise and the dove on 2026-12-23. Their formats and pools
@@ -71,9 +71,7 @@ from formats import common as c  # noqa: E402
 
 POOLS = os.path.join(ROOT, "studio", "morning")
 STATE = os.path.join(ROOT, "studio", "state", "morning-pointer.json")
-BG_TALL = os.path.join(ROOT, "studio", "bg-tall")
-MUSIC = os.path.join(ROOT, "studio", "audio", "strings.mp3")
-MUSIC_START = 2.5
+SCENES = os.path.join(ROOT, "studio", "spin")        # the reel's moving scenes, 9:16
 RAW = "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/morning/{date}/{file}"
 WEEK = ["reveal", "rest", "zoom", "reel", "rest", "reel", "rest"]     # Monday first
 NAMES = {"reveal": "Swipe to reveal", "follow": "Follow the line", "zoom": "Swipe to zoom in",
@@ -82,7 +80,7 @@ MODEL = os.environ.get("MORNING_MODEL", "gemini-3-pro-image")
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 PRICE = 0.134       # dollars per 2K drawing (ai.google.dev pricing, 2026-09)
 REEL_VERSES = 45
-BG_GAP = 12         # reels before a background may come back
+LAND_MAX = 95       # characters: a verse the reel can land on, read in four seconds
 
 
 def arg(name, default=None):
@@ -119,6 +117,18 @@ def reel_verses(verses_, day, led):
     return order[:REEL_VERSES]
 
 
+def reel_landing(verses_, chosen, day, led):
+    """The verse the reel lands on: each short one in the pool takes its turn, two reels a
+    week, stepping past one the word reel holds today. It ends the list; the rest spin."""
+    short = [v for v in verses_ if len(v["text"]) <= LAND_MAX]
+    date = dt.date.fromisoformat(day)
+    turn = date.toordinal() // 7 * 2 + (date.weekday() >= 5)
+    order = [short[(turn * 7 + k) % len(short)] for k in range(len(short))]
+    land = next((v for v in order if led.rest([v["ref"]], day) != 0), order[0])
+    rest = [v for v in chosen if v["ref"] != land["ref"]][:REEL_VERSES - 1]
+    return rest + [land]
+
+
 # ------------------------------------------------------------------ status
 def status(work):
     """Only a post that went out counts: a failed run leaves a record too, and a rerun
@@ -147,7 +157,7 @@ def plan(work):
         print(f"moment: {p['pick']} ({p['moment']['layout']}), {p['people']} people; verse {p['moment']['ref']}")
         print("next: python3 tools/morning.py draw W")
     elif fmt == "reel":
-        print(f"background {p['background']}, {len(p['verses'])} verses, music strings")
+        print(f"background {p['background']}, {len(p['verses'])} verses, landing on {p['verses'][-1]['ref']}")
     else:
         print("verses: " + ", ".join(p["refs"]))
 
@@ -205,11 +215,12 @@ def choose(fmt, day, st, led):
     elif fmt == "reel":
         chosen = reel_verses(pool("reel.json")["verses"], day, led)
         random.Random(date.toordinal()).shuffle(chosen)
-        photos = sorted(f[:-4] for f in os.listdir(BG_TALL) if f.endswith(".jpg"))
-        recent = st.get("bg", [])[-BG_GAP:]
-        fresh = [x for x in photos if x not in recent] or photos
+        chosen = reel_landing(pool("reel.json")["verses"], chosen, day, led)
+        scenes = sorted(f[:-4] for f in os.listdir(SCENES) if f.endswith(".mp4"))
+        recent = [x for x in st.get("bg", []) if x in scenes][-(len(scenes) - 1):]
+        fresh = [x for x in scenes if x not in recent] or scenes
         bg = fresh[date.toordinal() % len(fresh)]
-        p.update({"verses": chosen, "background": bg, "music": "strings", "refs": [v["ref"] for v in chosen],
+        p.update({"verses": chosen, "background": bg, "music": "spin-theme", "refs": [v["ref"] for v in chosen],
                   "title": f"{len(chosen)} verses"})
     else:
         raise SystemExit(f"unknown format {fmt}")
@@ -326,10 +337,9 @@ def render(work):
     elif fmt == "reel":
         _ensure([("imageio_ffmpeg", "imageio-ffmpeg")]) if not shutil.which("ffmpeg") else None
         from formats import reel
-        photo = os.path.join(BG_TALL, f"{p['background']}.jpg")
-        reel.render(os.path.join(out, "reel.mp4"), [(v["text"], v["ref"]) for v in p["verses"]], photo,
-                    MUSIC, music_start=MUSIC_START)
-        reel.cover(os.path.join(out, "cover.jpg"), photo)
+        scene = os.path.join(SCENES, f"{p['background']}.mp4")
+        reel.render(os.path.join(out, "reel.mp4"), [(v["text"], v["ref"]) for v in p["verses"]], scene)
+        reel.cover(os.path.join(out, "cover.jpg"), scene)
         items = [{"kind": "reel", "file": "reel.mp4", "cover": "cover.jpg"}]
     p["items"] = items
     dump(os.path.join(work, "work", "plan.json"), p)
@@ -379,7 +389,7 @@ def frames(work):
         shutil.copy(os.path.join(media, f), os.path.join(check, f))
     if fmt == "reel":
         reel_mp4 = os.path.join(media, "reel.mp4")
-        for k, t in enumerate((0.4, 3.6, 7.0), 1):
+        for k, t in enumerate((0.4, 3.6, 9.5), 1):
             _grab(reel_mp4, t, os.path.join(check, f"reel-{k}.jpg"))
         shutil.copy(os.path.join(media, "cover.jpg"), os.path.join(check, "cover.jpg"))
     if fmt == "dove":

@@ -71,3 +71,10 @@ Drop the MP3 in this folder, then add an entry to `tracks.json` with its `file`,
 `artist`, `title`, `seconds`, `themes` (matching `settings.audio.byTheme` keys),
 `fit`, `source` and `license`. Prefer pieces of at least 20 seconds so a Reel does
 not need to loop.
+
+## The "Stop on your verse" reel (made for Chasten, 2026-12-23)
+
+`spin-theme.mp3` (ElevenLabs music, `music_v2_5`, instrumental), `spin-tick.mp3`, `spin-flick.mp3`
+and `spin-land.mp3` (ElevenLabs sound effects). `tools/formats/reel.py` mixes them: a tick for each
+verse, the theme dipping as the wheel slows, the chime on the landing. The sound is part of the
+video, so nothing has to be added in Instagram.
