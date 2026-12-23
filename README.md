@@ -116,7 +116,9 @@ icons (ISC). Everything they say comes from the pools in `studio/morning/`. Afte
 editing a pool, run `python3 tools/check_morning.py`: it proves every verse word for
 word against the app's BSB (`../chasten-bible-app/assets/bible/bible.db`) and
 enforces each format's limits. The reel's scenes are AI footage from Google Flow in
-`studio/spin/` (11.7 s, 1080 x 1920, 30 fps; add one and it joins the turn); its music, tick and
+`studio/spin/` (11.7 s, 1080 x 1920, 30 fps; add one and it joins the turn), each
+shown once before any comes back. Every other AI clip goes through `tools/footage.py`, which limits
+how soon footage and standout scenes may return; its music, tick and
 chime are the `spin-*` files in `studio/audio/`, made with ElevenLabs.
 Instagram accepts videos straight from raw.githubusercontent URLs (tested
 2026-10-08), so reels and video carousels use the same hosting as images.
