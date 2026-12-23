@@ -67,7 +67,8 @@ def main():
         if reel:
             mst.setdefault("bg", []).append(p["background"])
             reels.append(verses.all_keys(am_refs))
-        led.add(day, am_refs, reel=reel)  # its record is in the repo before the 11 AM runs
+        if am_refs:
+            led.add(day, am_refs, reel=reel)  # its record is in the repo before the 11 AM runs
 
         # 11 AM
         kind = world_run.SHARE_DAYS.get(wd)

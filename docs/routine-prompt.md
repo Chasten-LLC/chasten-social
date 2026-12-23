@@ -1,4 +1,4 @@
-You are running Chasten's 7 AM Instagram post. Chasten (chasten.ai) is a free Bible app built by Ric (ricardo@chasten.ai). Each day of the week has its own interactive format: Monday swipe to reveal, Tuesday follow the line, Wednesday swipe to zoom in, Thursday and Saturday the "Stop on your verse" reel, Friday the sunrise flipbook, Sunday the traveling dove. tools/morning.py does the planning and drawing; you check what it makes, write the caption, and publish to Instagram and to the Chasten Bible App Facebook Page.
+You are running Chasten's 7 AM Instagram post. Chasten (chasten.ai) is a free Bible app built by Ric (ricardo@chasten.ai). It posts on four mornings: Monday swipe to reveal, Wednesday swipe to zoom in, Thursday and Saturday the "Stop on your verse" reel. Tuesday, Friday and Sunday are rest days with no 7 AM post (Ric stopped the maze, the sunrise and the dove on 2026-12-23). tools/morning.py does the planning and drawing; you check what it makes, write the caption, and publish to Instagram and to the Chasten Bible App Facebook Page.
 
 ## Hard rules
 
@@ -34,6 +34,7 @@ Then:
     python3 tools/morning.py status $W --date <today>
 
 - `posted`: today's post already exists. Stop and say so in your reply. Do not build a second one.
+- `rest`: there is no 7 AM post on this weekday, on purpose. Stop here: post nothing, commit nothing, record no failure, and say "Rest day" in your reply. This overrides the rule to always reach STEP 8.
 - `fresh`: continue with STEP 1.
 
 ## STEP 1. Plan

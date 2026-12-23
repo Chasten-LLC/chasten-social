@@ -96,16 +96,19 @@ returns to standard time on 2026-11-01.
 ## The 7 AM post: a format a day
 
 `tools/morning.py` plans, draws (Mondays), renders, checks and records the post;
-`docs/routine-prompt.md` is the live routine's prompt and must stay identical to it.
+`docs/routine-prompt.md` holds the live routine's instructions: the cloud task reads
+that file from main on every run, so an edit pushed to main is live the next morning.
+Ric stopped the Tuesday, Friday and Sunday formats on 2026-12-23; `WEEK` in
+`tools/morning.py` has them as `rest`, and the code and pools stay.
 
 | Day | Format | What it is |
 |---|---|---|
 | Mon | Swipe to reveal | A candid photo of young women of faith, mosaic to sharp, the verse revealed inside it. The photo is drawn by gemini-3-pro-image each week (about $0.13), unless Ric approved one in advance in `studio/morning/staged/<date>-<moment>.jpg` |
-| Tue | Follow the line | A question, four answers, four colored lines that tangle across slides to four verses |
+| Tue, stopped | Follow the line | A question, four answers, four colored lines that tangle across slides to four verses |
 | Wed | Swipe to zoom in | "You're THIS close to..." and a verse between the fingertips of a halftone hand |
 | Thu, Sat | Stop on your verse | A 7.5 second reel: 45 verses flash in a paper card over a photo; hold the screen to stop on one. Strings music made with ElevenLabs (Starter plan: commercial use online, no attribution) |
-| Fri | Hold the dots: sunrise | A ten-frame flipbook of a drawn sunrise that ends on a morning verse |
-| Sun | The traveling dove | A carousel of short videos: a dove flies through a blessing, one verse per slide |
+| Fri, stopped | Hold the dots: sunrise | A ten-frame flipbook of a drawn sunrise that ends on a morning verse |
+| Sun, stopped | The traveling dove | A carousel of short videos: a dove flies through a blessing, one verse per slide |
 
 The formats are in `tools/formats/`, drawn in code with the app's colors and fonts
 (Literata, Caveat, Inter; their OFL licences sit beside them) and the app's Lucide

@@ -4,12 +4,15 @@ The 7 AM Instagram post: a different interactive format each day of the week.
 
   Mon  reveal  Swipe to reveal: a candid photo of young women of faith, mosaic to sharp,
                the verse revealed inside it (the photo is drawn each week)
-  Tue  follow  Follow the line: a question, four answers, a line from each to its verse
+  Tue  rest    Nothing (was follow: a question, four answers, a line from each to its verse)
   Wed  zoom    Swipe to zoom in: "You're THIS close to..." and a verse between the fingertips
   Thu  reel    Stop on your verse: 45 verses flash in a 7.5 second reel; hold to stop on one
-  Fri  flip    Hold the dots and slide: a sunrise flipbook that ends on a morning verse
+  Fri  rest    Nothing (was flip: a sunrise flipbook that ends on a morning verse)
   Sat  reel    Stop on your verse again, with another photo and order
-  Sun  dove    The traveling dove: a video carousel through a blessing, one verse per slide
+  Sun  rest    Nothing (was dove: a video carousel through a blessing, one verse per slide)
+
+Ric stopped the maze, the sunrise and the dove on 2026-12-23. Their formats and pools
+stay, so --format still builds one, but no weekday plans them.
 
 Every verse comes from the pools in studio/morning, which tools/check_morning.py
 proves word for word against the app's BSB before they are committed. Nothing
@@ -72,7 +75,7 @@ BG_TALL = os.path.join(ROOT, "studio", "bg-tall")
 MUSIC = os.path.join(ROOT, "studio", "audio", "strings.mp3")
 MUSIC_START = 2.5
 RAW = "https://raw.githubusercontent.com/Chasten-LLC/chasten-social/main/morning/{date}/{file}"
-WEEK = ["reveal", "follow", "zoom", "reel", "flip", "reel", "dove"]     # Monday first
+WEEK = ["reveal", "rest", "zoom", "reel", "rest", "reel", "rest"]     # Monday first
 NAMES = {"reveal": "Swipe to reveal", "follow": "Follow the line", "zoom": "Swipe to zoom in",
          "reel": "Stop on your verse", "flip": "Hold the dots: sunrise", "dove": "The traveling dove"}
 MODEL = os.environ.get("MORNING_MODEL", "gemini-3-pro-image")
@@ -122,7 +125,9 @@ def status(work):
     must build the day's post again (2026-10-11: the failed dove would have stopped one)."""
     day = arg("--date")
     rec = load(os.path.join(ROOT, "morning", day, "post.json"), {})
-    if rec.get("status") == "posted":
+    if WEEK[dt.date.fromisoformat(day).weekday()] == "rest":
+        print("rest: no 7 AM post on this weekday; stop here, post and commit nothing")
+    elif rec.get("status") == "posted":
         print("posted: today's 7 AM post already exists")
     else:
         print("fresh: plan and build today's post" + (" (an earlier run failed; build it again)" if rec else ""))
@@ -133,6 +138,8 @@ def plan(work):
     day = arg("--date")
     date = dt.date.fromisoformat(day)
     fmt = arg("--format") or WEEK[date.weekday()]
+    if fmt == "rest":
+        raise SystemExit("rest: no 7 AM post on this weekday")
     p = choose(fmt, day, state(), verses.from_repo())
     dump(os.path.join(work, "work", "plan.json"), p)
     print(f"{day}: {NAMES[fmt]} ({fmt})")
@@ -150,6 +157,8 @@ def choose(fmt, day, st, led):
     longest across both daily posts (tools/verses.py); Monday's approved photos keep
     their dates."""
     date = dt.date.fromisoformat(day)
+    if fmt == "rest":       # a quiet morning uses no verse; the 11 AM planners look ahead through here
+        return {"date": day, "format": fmt, "name": "Rest day", "refs": []}
     p = {"date": day, "format": fmt, "name": NAMES[fmt]}
     if fmt == "reveal":
         data = pool("monday.json")
